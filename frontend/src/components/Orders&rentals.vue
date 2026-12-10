@@ -86,7 +86,7 @@
                     <div class="table-wrapper">
                         <div class="table-container">
                             <div>
-                                <h3>Orders list</h3>
+                                <h3>Order List</h3>
                                 <select class="rounded">
                                     <option value="" disabled selected>Filter</option>
                                     <option value=""></option>

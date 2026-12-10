@@ -112,7 +112,7 @@ input, select, button {
 
 .page-wrapper {
     padding: 1rem;
-    width: 100%;
+    width: 154rem;
     height: 100%;
     box-sizing: border-box;
 
@@ -226,6 +226,28 @@ input, select, button {
     box-sizing: border-box;
 }
 
+.notice-container {
+    ul {
+        padding: 0;
+    }
+
+    li {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 1ch;
+
+        img {
+            width: 32px;
+            height: 32px;
+        }
+
+        div h4, p {
+            margin: 0;
+        }
+    }
+}
+
 .table-container {
     div {
         display: flex;
@@ -327,5 +349,13 @@ input, select, button {
         div {
             flex-direction: column;
         }
+    }
+
+    .table-wrapper {
+        height: 100%;
+    }
+
+    .table-container {
+        height: 100%;
     }
 }

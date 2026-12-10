@@ -86,7 +86,7 @@
                     <div class="table-wrapper">
                         <div class="table-container">
                             <div>
-                                <h3>Inventory stocks</h3>
+                                <h3>Inventory Stocks</h3>
                                 <select class="rounded">
                                     <option value="" disabled selected>Filter</option>
                                     <option value=""></option>

@@ -1,0 +1,114 @@
+<script setup>
+    import placeholderSvg from '../assets/placeholder.svg'
+    import { toggleMenu } from '../main';
+</script>
+
+<template>
+    <main>
+        <aside class="menu-wrapper">
+            <header>
+                <h2>JLO'S BOUTIQUE</h2>
+                <P>STORE MANAGEMENT</P>
+            </header>
+            <nav>
+                <ul>
+                    <li>
+                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <RouterLink class="router-link" to="dashboard">Dashboard</RouterLink>
+                    </li>
+                    <li>
+                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <RouterLink class="router-link" to="inventory">Inventory</RouterLink>
+                    </li>
+                    <li>
+                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <RouterLink class="router-link" to="orders&rentals">Orders & rentals</RouterLink>
+                    </li>
+                    <li>
+                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <b>Customers</b>
+                    </li>
+                    <li>
+                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <RouterLink class="router-link" to="reports">Reports</RouterLink>
+                    </li>
+                    <li>
+                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <a class="router-link" href="#">Sign out</a>                        
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        <section class="page-wrapper">
+            <header>
+                <div>
+                    <h2>Customers List</h2>
+                    <p>Signed in as: </p>
+                </div>
+                <button id="drop-down-button" v-on:click="toggleMenu">
+                    <img :src="placeholderSvg" alt="drop-down">
+                </button>
+            </header>
+            
+            <div class="page-container">
+                <div class="inner-container">
+                    <div class="metric-wrapper">
+                        <div class="metric-container">
+                            <div>
+                                <h4>value</h4>
+                                <p>Data</p>
+                            </div>
+                            <img :src="placeholderSvg" alt="metric">
+                        </div>
+                        <div class="metric-container">
+                            <div>
+                                <h4>value</h4>
+                                <p>Data</p>
+                            </div>
+                            <img :src="placeholderSvg" alt="metric">
+                        </div>
+                        <div class="metric-container">
+                            <div>
+                                <h4>value</h4>
+                                <p>Data</p>
+                            </div>
+                            <img :src="placeholderSvg" alt="metric">
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <div class="table-container">
+                            <div>
+                                <h3>Customers Information</h3>
+                                <select class="rounded">
+                                    <option value="" disabled selected>Filter</option>
+                                    <option value=""></option>
+                                    <option value=""></option>
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <td>data</td>
+                                        <td>data</td>
+                                        <td>data</td>
+                                        <td>data</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>data</td>
+                                        <td>data</td>
+                                        <td>data</td>
+                                        <td>data</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</template>
