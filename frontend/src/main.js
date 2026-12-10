@@ -18,9 +18,10 @@ const router = createRouter({
 
 // Additionals
 export function toggleMenu() {
-    const menu = document.querySelector('.aside-wrapper')
-    menu.classList.toggle('is-toggled')
+    const menu = document.querySelector('.menu-wrapper')
+    menu.classList.toggle('toggled')
 }
+
 // Create and initialize app
 const app = createApp(App)
 app.use(router)
