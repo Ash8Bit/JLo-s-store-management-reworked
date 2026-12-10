@@ -126,16 +126,17 @@
                 <div class="form-wrapper">
                     <div class="form-container">
                         <h3>Add New Item to Inventory</h3>
+                        <p>Items to add: </p>
                         <form>
                             <input type="text" placeholder="Item name" required>
                             <div>
-                                <select required>
+                                <select class="rounded" required>
                                     <option value="" disabled selected>Category</option>
                                     <option value="DRESS">Dress</option>
                                     <option value="ACCESSORIES">Accessories</option>
                                     <option value="OTHERS">Others</option>
                                 </select>
-                                <select required>
+                                <select class="rounded" required>
                                     <option value="" disabled selected>Item type</option>
                                     <option value="RETAIL">Retail</option>
                                     <option value="RENTAL">Rental</option>
@@ -145,10 +146,10 @@
                             <input type="number" placeholder="Rental price" required>
                             <input type="number" placeholder="Quantity" required>
                             <div>
-                                <button type="button">Add</button>
-                                <button type="button">Cancel</button>
+                                <button class="rounded" type="button">Add</button>
+                                <button class="rounded" type="button">Cancel</button>
                             </div>
-                            <button type="submit">Confirm</button>
+                            <button class="rounded" type="submit">Confirm</button>
                         </form>
                     </div>
                 </div>

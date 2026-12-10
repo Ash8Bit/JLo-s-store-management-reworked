@@ -48,14 +48,11 @@ input, select, button {
 }
 
 .alert {
-    position: fixed;
-    top: 40%;
-    display: none;
+    display: flex;
     align-items: center;
     gap: 1ch;
 
     div h3, p {
-        color: var(--bg-color3);
         margin: 0;
     }
 
@@ -185,7 +182,14 @@ input, select, button {
 
         div:not(.alert, .alert div) {
             display: flex;
+            align-items: center;
             justify-content: space-between;
+        }
+
+        .alert {
+            color: var(--bg-color3);
+            position: fixed;
+            top: 40%;
         }
 
         button {
@@ -320,6 +324,10 @@ input, select, button {
     .login-container {
         width: 20rem;
         height: 30rem;
+
+        form .alert {
+            top: 48%;
+        }
     }
 
     #drop-down-button {

@@ -126,15 +126,16 @@
                 <div class="form-wrapper">
                     <div class="form-container">
                         <h3>Add New Orders to Transaction</h3>
+                        <p>Orders to add: </p>
                         <form>
                             <input type="number" placeholder="Customer id" required>
                             <input type="number" placeholder="Item id" required>
                             <input type="number" placeholder="Item quantity" required>
                             <div>
-                                <button type="button">Add</button>
-                                <button type="button">Cancel</button>
+                                <button class="rounded" type="button">Add</button>
+                                <button class="rounded" type="button">Cancel</button>
                             </div>
-                            <button type="submit">Confirm</button>
+                            <button class="rounded" type="submit">Confirm</button>
                         </form>
                     </div>
                 </div>

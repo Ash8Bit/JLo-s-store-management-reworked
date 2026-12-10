@@ -17,7 +17,7 @@
                             <input type="checkbox">
                             Remember me
                         </label>
-                        <RouterLink to="">Forgot password</RouterLink>
+                        <RouterLink class="router-link" to="">Forgot password?</RouterLink>
                     </div>
                     <div class="alert">
                         <img :src="placeholderSvg" alt="error">
