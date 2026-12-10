@@ -42,7 +42,7 @@
         <section class="page-wrapper">
             <header>
                 <div>
-                    <h2>Page Section</h2>
+                    <h2>Dashboard</h2>
                     <p>Signed in as: </p>
                 </div>
                 <button id="drop-down-button" v-on:click="toggleMenu">

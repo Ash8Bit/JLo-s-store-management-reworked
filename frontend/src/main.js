@@ -6,10 +6,12 @@ import './style.css'
 // Main pages
 import Login from './components/Login.vue'
 import Dashboard from './components/Dashboard.vue'
+import Inventory from './components/Inventory.vue';
 
 const routes = [
     { path: '/', name: 'login', component: Login },
-    { path: '/store/dashboard', name: 'dashboard', component: Dashboard }
+    { path: '/store/dashboard', name: 'dashboard', component: Dashboard },
+    { path: '/store/inventory', name: 'inventory', component: Inventory }
 ]
 
 const router = createRouter({

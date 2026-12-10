@@ -19,7 +19,7 @@ main {
     box-sizing: border-box;
 }
 
-input {
+input, select, button {
     padding: 0.5rem 1rem;
 }
 
@@ -107,17 +107,18 @@ input {
     box-sizing: border-box;
 }
 
-.sales-history-wrapper {
+.sales-history-wrapper, .table-wrapper {
     padding: 1rem;
-    box-sizing: border-box;
     height: 76.5%;
     box-sizing: border-box;
+    border: 1px solid #000;
 }
 
-.notice-wrapper {
+.notice-wrapper, .form-wrapper {
     padding: 1rem;
     width: 30rem;
-    box-sizing: border-box
+    box-sizing: border-box;
+    border: 1px solid #000;
 }
 
 /* Containers */
@@ -180,19 +181,57 @@ input {
     }
 }
 
-.sales-history-container {
+.sales-history-container, .table-container {
     background-color: yellow;
     width: 100%;
     height: 95%;
     box-sizing: border-box;
 }
 
-.notice-container {
+.notice-container, .form-container {
     background-color: yellow;
     width: 100%;
     height: 96%;
     overflow: scroll;
     box-sizing: border-box;
+}
+
+.table-container {
+    div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    table {
+        text-align: left;
+        width: 100%;
+        table-layout: fixed;
+        background-color: green;
+        border-collapse: collapse;
+    }
+    th, td {
+        border-top: 1px solid var(--color1);
+        padding: 2ch;
+        overflow-wrap: break-word;
+    }
+}
+
+.form-container {
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        div {
+            display: flex;
+            justify-content: space-around;
+            gap: 1rem;
+        }
+
+        div * {
+            width: 50%;
+        }
+    }
 }
 
 @media (max-width: 480px) {
@@ -241,8 +280,16 @@ input {
     .notice-wrapper {
         height: 30rem;
     }
-    
+
     .notice-container {
         height: 100%;
+    }
+
+    .form-wrapper {
+        width: 100%;
+    }
+
+    .form-container {
+        height: 38.75rem;
     }
 }
