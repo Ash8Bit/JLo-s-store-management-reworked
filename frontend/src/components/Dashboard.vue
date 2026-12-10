@@ -85,14 +85,15 @@
 
                     <div class="sales-history-wrapper">
                         <div class="sales-history-container">
-                            <h3>graphs</h3>
+                            <h3>Sales History</h3>
+                            <div class="graph"></div>
                         </div>
                     </div>
                 </div>
 
                 <div class="notice-wrapper">
                     <div class="notice-container">
-                        <h3>Attention Needed!</h3>
+                        <h3>Recent Activities</h3>
                         <ul>
                             <li>
                                 <img :src="placeholderSvg" alt="notice">
