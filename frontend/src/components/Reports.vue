@@ -54,31 +54,31 @@
             <div class="page-container">
                 <div class="inner-container">
                     <div class="metric-wrapper">
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
-                                <h4>value</h4>
-                                <p>Data</p>
+                                <h4>₱value</h4>
+                                <p>Sales revenue</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
-                                <h4>value</h4>
-                                <p>Data</p>
+                                <h4>₱value</h4>
+                                <p>Recievables</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
-                                <h4>value</h4>
-                                <p>Data</p>
+                                <h4>₱value</h4>
+                                <p>Total stock values</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Data</p>
+                                <p>Active staffs</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>

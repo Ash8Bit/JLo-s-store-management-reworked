@@ -42,7 +42,7 @@
         <section class="page-wrapper">
             <header>
                 <div>
-                    <h2>Orders Management</h2>
+                    <h2>Transactions Management</h2>
                     <p>Signed in as: </p>
                 </div>
                 <button id="drop-down-button" v-on:click="toggleMenu">
@@ -53,31 +53,31 @@
             <div class="page-container">
                 <div class="inner-container">
                     <div class="metric-wrapper">
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Data</p>
+                                <p>Completed</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Data</p>
+                                <p>Pending</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Data</p>
+                                <p>Due</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Data</p>
+                                <p>Total orders</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
@@ -86,21 +86,21 @@
                     <div class="table-wrapper">
                         <div class="table-container">
                             <div>
-                                <h3>Order List</h3>
+                                <h3>Orders and Transactions List</h3>
                                 <select class="rounded">
                                     <option value="" disabled selected>Filter</option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
+                                    <option value="complete">Completed</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="due">Due</option>
                                 </select>
                             </div>
                             <table>
                                 <thead>
                                     <tr>
-                                        <td>data</td>
-                                        <td>data</td>
-                                        <td>data</td>
-                                        <td>data</td>
+                                        <td>Order id</td>
+                                        <td>Item id</td>
+                                        <td>Type</td>
+                                        <td>Status</td>
                                         <td>Actions</td>
                                     </tr>
                                 </thead>
@@ -131,9 +131,10 @@
                             <input type="number" placeholder="Item id" required>
                             <input type="number" placeholder="Item quantity" required>
                             <div>
-                                <button type="submit">Add</button>
+                                <button type="button">Add</button>
                                 <button type="button">Cancel</button>
                             </div>
+                            <button type="submit">Confirm</button>
                         </form>
                     </div>
                 </div>

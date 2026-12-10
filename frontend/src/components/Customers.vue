@@ -53,24 +53,24 @@
             <div class="page-container">
                 <div class="inner-container">
                     <div class="metric-wrapper">
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Data</p>
+                                <p>Active</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Data</p>
+                                <p>Inactive</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Data</p>
+                                <p>Total customers</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
@@ -82,18 +82,18 @@
                                 <h3>Customers Information</h3>
                                 <select class="rounded">
                                     <option value="" disabled selected>Filter</option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
+                                    <option value="active">Active</option>
+                                    <option value="inactve">Inactive</option>
+                                    <option value="due">Due</option>
                                 </select>
                             </div>
                             <table>
                                 <thead>
                                     <tr>
-                                        <td>data</td>
-                                        <td>data</td>
-                                        <td>data</td>
-                                        <td>data</td>
+                                        <td>Customer id</td>
+                                        <td>Name</td>
+                                        <td>Total amount spent</td>
+                                        <td>Status</td>
                                     </tr>
                                 </thead>
                                 <tbody>

@@ -1,4 +1,5 @@
 <script setup>
+    import placeholderSvg from '../assets/placeholder.svg'
     import { RouterLink } from 'vue-router';
 </script>
 
@@ -18,8 +19,15 @@
                         </label>
                         <RouterLink to="">Forgot password</RouterLink>
                     </div>
-                    <input class="rounded" type="submit" value="Sign in">
-                    <strong>Staff only!</strong>
+                    <div class="alert">
+                        <img :src="placeholderSvg" alt="error">
+                        <div>
+                            <h3>Error</h3>
+                            <p>Value</p>
+                        </div>
+                    </div>
+                    <button class="rounded" type="submit">Sign in</button>
+                    <strong>Staffs only!</strong>
                 </form>
                 <RouterLink to="/store/dashboard">move</RouterLink>
             </div>

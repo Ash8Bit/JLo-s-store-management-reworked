@@ -53,31 +53,31 @@
             <div class="page-container">
                 <div class="inner-container">
                     <div class="metric-wrapper">
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Data</p>
+                                <p>In stock</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Data</p>
+                                <p>Out stock</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Data</p>
+                                <p>Low stock</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Data</p>
+                                <p>Total Stock</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
@@ -89,18 +89,18 @@
                                 <h3>Inventory Stocks</h3>
                                 <select class="rounded">
                                     <option value="" disabled selected>Filter</option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
+                                    <option value="instock">In stock</option>
+                                    <option value="outstock">Out stock</option>
+                                    <option value="lowstock">Low stock</option>
                                 </select>
                             </div>
                             <table>
                                 <thead>
                                     <tr>
-                                        <td>data</td>
-                                        <td>data</td>
-                                        <td>data</td>
-                                        <td>data</td>
+                                        <td>Item id</td>
+                                        <td>Item name</td>
+                                        <td>Available</td>
+                                        <td>Status</td>
                                         <td>Actions</td>
                                     </tr>
                                 </thead>
@@ -145,9 +145,10 @@
                             <input type="number" placeholder="Rental price" required>
                             <input type="number" placeholder="Quantity" required>
                             <div>
-                                <button type="submit">Add</button>
+                                <button type="button">Add</button>
                                 <button type="button">Cancel</button>
                             </div>
+                            <button type="submit">Confirm</button>
                         </form>
                     </div>
                 </div>

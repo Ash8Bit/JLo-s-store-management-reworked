@@ -42,7 +42,7 @@
         <section class="page-wrapper">
             <header>
                 <div>
-                    <h2>Dashboard</h2>
+                    <h2>Store Overview</h2>
                     <p>Signed in as: </p>
                 </div>
                 <button id="drop-down-button" v-on:click="toggleMenu">
@@ -53,31 +53,24 @@
             <div class="page-container">
                 <div class="inner-container">
                     <div class="metric-wrapper">
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Data</p>
+                                <p>Total stocks</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Data</p>
+                                <p>Total orders</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
-                        <div class="metric-container">
+                        <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Data</p>
-                            </div>
-                            <img :src="placeholderSvg" alt="metric">
-                        </div>
-                        <div class="metric-container">
-                            <div>
-                                <h4>value</h4>
-                                <p>Data</p>
+                                <p>Total customers</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>

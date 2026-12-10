@@ -1,11 +1,11 @@
 :root {
     --bg-color1: #fff;
-    --bg-color2:  #ccc;
+    --bg-color2:  #e9e9ed;
     --bg-color3: #f45;
     --bg-color4: #54f;
     --color1: #000;
     --color2: #fff;
-    --bolor3: #ccc;
+    --color3: #e9e9ed;
     font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -23,6 +23,7 @@ main {
 
 input, select, button {
     padding: 0.5rem 1rem;
+    border: 1px solid var(--bg-color2);
 }
 
 /* Reusable classes & ids */
@@ -43,6 +44,24 @@ input, select, button {
         display: flex;
         width: 50%;
         gap: 1rem;
+    }
+}
+
+.alert {
+    position: fixed;
+    top: 40%;
+    display: none;
+    align-items: center;
+    gap: 1ch;
+
+    div h3, p {
+        color: var(--bg-color3);
+        margin: 0;
+    }
+
+    img {
+        width: 32px;
+        height: 32px;
     }
 }
 
@@ -122,10 +141,6 @@ input, select, button {
     }
 }
 
-.metric-wrapper, .sales-history-wrapper, .notice-wrapper, .page-container {
-    border: 1px solid black;
-}
-
 .metric-wrapper {
     display: flex;
     justify-content: center;
@@ -135,20 +150,21 @@ input, select, button {
     height: 12.5rem;
     overflow: scroll;
     box-sizing: border-box;
+    background-color: var(--bg-color1);
 }
 
 .sales-history-wrapper, .table-wrapper {
     padding: 1rem;
     height: 76.5%;
     box-sizing: border-box;
-    border: 1px solid #000;
+    background-color: var(--bg-color1);
 }
 
 .notice-wrapper, .form-wrapper {
     padding: 1rem;
     width: 30rem;
     box-sizing: border-box;
-    border: 1px solid #000;
+    background-color: var(--bg-color1);
 }
 
 /* Containers */
@@ -167,9 +183,13 @@ input, select, button {
         gap: 1.5rem;
         margin-top: 1.5rem;
 
-        div {
+        div:not(.alert, .alert div) {
             display: flex;
             justify-content: space-between;
+        }
+
+        button {
+            margin-top: 3rem;
         }
     }
 }
@@ -191,7 +211,6 @@ input, select, button {
 }
 
 .metric-container {
-    background-color: aqua;
     display: flex;
     justify-content: space-around;
     align-items: center;
@@ -200,6 +219,7 @@ input, select, button {
     width: 15rem;
     height: 100%;
     box-sizing: border-box;
+    background-color: var(--bg-color2);
 
     div h4, p {
         margin: 0;
@@ -212,18 +232,18 @@ input, select, button {
 }
 
 .sales-history-container, .table-container {
-    background-color: yellow;
     width: 100%;
     height: 95%;
     box-sizing: border-box;
+    background-color: var(--bg-color1);
 }
 
 .notice-container, .form-container {
-    background-color: yellow;
     width: 100%;
     height: 96%;
     overflow: scroll;
     box-sizing: border-box;
+    background-color: var(--bg-color1);
 }
 
 .notice-container {
@@ -258,11 +278,10 @@ input, select, button {
         text-align: left;
         width: 100%;
         table-layout: fixed;
-        background-color: green;
         border-collapse: collapse;
     }
     th, td {
-        border-top: 1px solid var(--color1);
+        border-top: 1px solid var(--color3);
         padding: 2ch;
         overflow-wrap: break-word;
     }
@@ -290,7 +309,7 @@ input, select, button {
     width: 100%;
     height: 93.1%;
     box-sizing: border-box;
-    border: 1px solid #000;
+    border: 1px solid var(--color3);
 }
 
 @media (max-width: 480px) {
