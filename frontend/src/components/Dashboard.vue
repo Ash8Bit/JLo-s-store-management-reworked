@@ -7,7 +7,7 @@
     <main>
         <aside class="menu-wrapper">
             <header>
-                <h1>JLO'S BOUTIQUE</h1>
+                <h2>JLO'S BOUTIQUE</h2>
                 <P>STORE MANAGEMENT</P>
             </header>
             <nav>

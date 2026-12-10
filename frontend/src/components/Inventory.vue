@@ -7,7 +7,7 @@
     <main>
         <aside class="menu-wrapper">
             <header>
-                <h1>JLO'S BOUTIQUE</h1>
+                <h2>JLO'S BOUTIQUE</h2>
                 <P>STORE MANAGEMENT</P>
             </header>
             <nav>
@@ -101,6 +101,7 @@
                                         <td>data</td>
                                         <td>data</td>
                                         <td>data</td>
+                                        <td>Actions</td>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -109,6 +110,12 @@
                                         <td>data</td>
                                         <td>data</td>
                                         <td>data</td>
+                                        <td class="action-buttons">
+                                            <div>
+                                                <button class="rounded" id="update-button"><img :src="placeholderSvg" alt="actions"></button>
+                                                <button class="rounded" id="delete-button"><img :src="placeholderSvg" alt="actions"></button>                                            
+                                            </div>
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>

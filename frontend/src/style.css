@@ -1,6 +1,8 @@
 :root {
     --bg-color1: #fff;
     --bg-color2:  #ccc;
+    --bg-color3: #f45;
+    --bg-color4: #54f;
     --color1: #000;
     --color2: #fff;
     --bolor3: #ccc;
@@ -34,6 +36,16 @@ input, select, button {
     text-decoration: none;
 }
 
+.action-buttons {
+    box-sizing: border-box;
+
+    div {
+        display: flex;
+        width: 50%;
+        gap: 1rem;
+    }
+}
+
 #drop-down-button {
     display: none;
     background-color: transparent;
@@ -43,6 +55,24 @@ input, select, button {
         width: 48px;
         height: 48px;
     }
+}
+
+#update-button, #delete-button {
+    border: none;
+    box-sizing: border-box;
+
+    img {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+#update-button {
+    background-color: var(--bg-color4);
+}
+
+#delete-button {
+    background-color: var(--bg-color3);
 }
 
 /* Wrappers */
@@ -291,5 +321,11 @@ input, select, button {
 
     .form-container {
         height: 38.75rem;
+    }
+
+    .action-buttons {
+        div {
+            flex-direction: column;
+        }
     }
 }
