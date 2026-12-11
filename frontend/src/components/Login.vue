@@ -17,10 +17,19 @@
                             <input type="checkbox">
                             Remember me
                         </label>
-                        <RouterLink class="router-link" to="">Forgot password?</RouterLink>
+                        <RouterLink class="router-link" to="forgot">Forgot password?</RouterLink>
+                    </div>
+                    <div class="alert" style="display: none;">
+                        <div class="attention-symbol">
+                            <p>!</p>
+                        </div>
+                        <div>
+                            <h3>Error</h3>
+                            <p>Value</p>
+                        </div>
                     </div>
                     <div class="alert">
-                        <div class="attention-symbol">
+                        <div class="warning-symbol">
                             <p>!</p>
                         </div>
                         <div>

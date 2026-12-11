@@ -34,6 +34,10 @@
                     </li>
                     <li>
                         <img :src="placeholderSvg" alt="dashboard icon">
+                        <RouterLink class="router-link" to="staffs">Staffs</RouterLink>
+                    </li>
+                    <li>
+                        <img :src="placeholderSvg" alt="dashboard icon">
                         <a class="router-link" href="#">Sign out</a>                        
                     </li>
                 </ul>
@@ -43,7 +47,7 @@
             <header>
                 <div>
                     <h2>Transactions Management</h2>
-                    <p>Signed in as: </p>
+                    <p>Signed in as: user <span class="admin">admin</span></p>
                 </div>
                 <div class="header-settings">
                     <img :src="placeholderSvg" alt="notifications">
@@ -95,7 +99,9 @@
                                 <h3>Orders and Rentals List</h3>
                                 <select class="rounded">
                                     <option value="" disabled selected>Filter</option>
+                                    <option value="all">All</option>
                                     <option value="complete">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
                                     <option value="pending">Pending</option>
                                     <option value="due">Due</option>
                                 </select>
@@ -133,17 +139,20 @@
                 <div class="form-wrapper">
                     <div class="form-container">
                         <h3>Add New Orders to Transaction</h3>
-                        <p>Orders to add: </p>
                         <form>
-                            <input type="number" placeholder="Customer id" required>
-                            <input type="number" placeholder="Item id" required>
-                            <input type="number" placeholder="Item quantity" required>
+                            <label for="customerId">Customer ID:</label>
+                            <input type="number" placeholder="Enter valid customer id (e.g., 1 - 1000)" required>
+                            <label for="itemId">Item ID:</label>
+                            <input type="number" placeholder="Enter valid item id (e.g., 1 - 1000)" required>
+                            <label for="orderQuantity">Order Quantity:</label>
+                            <input type="number" placeholder="1" required>
                             <div>
                                 <button class="rounded" type="button">Add</button>
                                 <button class="rounded" type="button">Cancel</button>
                             </div>
                             <button class="rounded" type="submit">Confirm</button>
                         </form>
+                        <p>Orders to add: </p>
                         <div class="alert">
                             <div class="additional-symbol"><p>+</p></div>
                             <p>Item added</p>
@@ -155,6 +164,10 @@
                         <div class="alert">
                             <div class="warning-symbol"><p>-</p></div>
                             <p>Item removed</p>
+                        </div>
+                        <div class="alert">
+                            <div class="attention-symbol"><p>!</p></div>
+                            <p>Invalid operation</p>
                         </div>
                     </div>
                 </div>

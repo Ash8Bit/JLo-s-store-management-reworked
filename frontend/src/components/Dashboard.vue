@@ -34,6 +34,10 @@
                     </li>
                     <li>
                         <img :src="placeholderSvg" alt="dashboard icon">
+                        <RouterLink class="router-link" to="staffs">Staffs</RouterLink>
+                    </li>
+                    <li>
+                        <img :src="placeholderSvg" alt="dashboard icon">
                         <a class="router-link" href="#">Sign out</a>                        
                     </li>
                 </ul>
@@ -43,7 +47,7 @@
             <header>
                 <div>
                     <h2>Store Overview</h2>
-                    <p>Signed in as: </p>
+                    <p>Signed in as: user <span class="admin">admin</span></p>
                 </div>
                 <div class="header-settings">
                     <img :src="placeholderSvg" alt="notifications">

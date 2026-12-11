@@ -145,9 +145,30 @@ input, select:not(.table-container div select), button {
     background-color: var(--bg-color4);
 }
 
+.staff, .manager, .admin {
+    font-weight: bold;
+    font-variant: small-caps;
+    color: var(--color2);
+    border-radius: 999px;
+    padding: 0.25ch 0.75ch;
+    box-sizing: border-box;
+}
+
+.staff {
+    background-color: var(--bg-color6);
+}
+
+.manager {
+    background-color: var(--bg-color7);
+}
+
+.admin {
+    background-color: var(--bg-color4);
+}
+
 /* Wrappers */
 
-.login-wrapper {
+.login-wrapper, .message-wrapper {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -254,6 +275,12 @@ input, select:not(.table-container div select), button {
             visibility: visible;
         }
     }
+}
+
+.message-container {
+    text-align: center;
+    margin: auto;
+    box-sizing: border-box;
 }
 
 .page-container {
@@ -449,7 +476,6 @@ input, select:not(.table-container div select), button {
     }
 
     .bar {
-        border-radius: 0 999px 999px 0;
         height: 2.5rem;
         background-color: var(--bg-color2);
     }

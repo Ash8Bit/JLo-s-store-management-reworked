@@ -35,6 +35,10 @@
                     </li>
                     <li>
                         <img :src="placeholderSvg" alt="dashboard icon">
+                        <RouterLink class="router-link" to="staffs">Staffs</RouterLink>
+                    </li>
+                    <li>
+                        <img :src="placeholderSvg" alt="dashboard icon">
                         <a class="router-link" href="#">Sign out</a>                        
                     </li>
                 </ul>
@@ -44,7 +48,7 @@
             <header>
                 <div>
                     <h2>Business and Management Reports</h2>
-                    <p>Signed in as: </p>
+                    <p>Signed in as: user <span class="admin">admin</span></p>
                 </div>
                 <div class="header-settings">
                     <img :src="placeholderSvg" alt="notifications">
@@ -78,13 +82,6 @@
                             <div>
                                 <h4>₱value</h4>
                                 <p>STOCKS VALUE</p>
-                            </div>
-                            <img :src="placeholderSvg" alt="metric">
-                        </div>
-                        <div class="rounded metric-container">
-                            <div>
-                                <h4>value</h4>
-                                <p>ACTIVE STAFFS</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>

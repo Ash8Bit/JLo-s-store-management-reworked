@@ -34,6 +34,10 @@
                     </li>
                     <li>
                         <img :src="placeholderSvg" alt="dashboard icon">
+                        <RouterLink class="router-link" to="staffs">Staffs</RouterLink>
+                    </li>
+                    <li>
+                        <img :src="placeholderSvg" alt="dashboard icon">
                         <a class="router-link" href="#">Sign out</a>                        
                     </li>
                 </ul>
@@ -43,7 +47,7 @@
             <header>
                 <div>
                     <h2>Inventory Management</h2>
-                    <p>Signed in as: </p>
+                    <p>Signed in as: user <span class="admin">admin</span></p>
                 </div>
                 <div class="header-settings">
                     <img :src="placeholderSvg" alt="notifications">
@@ -95,6 +99,7 @@
                                 <h3>Inventory Stocks</h3>
                                 <select>
                                     <option value="" disabled selected>Filter</option>
+                                    <option value="all">All</option>
                                     <option value="instock">In stock</option>
                                     <option value="outstock">Out stock</option>
                                     <option value="lowstock">Low stock</option>
@@ -133,31 +138,36 @@
                 <div class="form-wrapper">
                     <div class="form-container">
                         <h3>Add New Item to Inventory</h3>
-                        <p>Items to add: </p>
                         <form>
-                            <input type="text" placeholder="Item name" required>
+                            <label for="itemName">Item Name</label>
+                            <input type="text" placeholder="(e.g., Blouse, etc.)" required>
                             <div>
                                 <select class="rounded" required>
                                     <option value="" disabled selected>Category</option>
                                     <option value="DRESS">Dress</option>
-                                    <option value="ACCESSORIES">Accessories</option>
+                                    <option value="ACCESSORY">Accessories</option>
                                     <option value="OTHERS">Others</option>
                                 </select>
                                 <select class="rounded" required>
                                     <option value="" disabled selected>Item type</option>
                                     <option value="RETAIL">Retail</option>
                                     <option value="RENTAL">Rental</option>
+                                    <option value="BOTH">Both</option>
                                 </select>
                             </div>
-                            <input type="number" placeholder="Unit price" required>
-                            <input type="number" placeholder="Rental price" required>
-                            <input type="number" placeholder="Quantity" required>
+                            <label for="unitPrice">Unit Price:</label>
+                            <input type="number" placeholder="₱0.00" required>
+                            <label for="rentalPrice">Rental Price:</label>
+                            <input type="number" placeholder="₱0.00" required>
+                            <label for="inHand">Item in hand:</label>
+                            <input type="number" placeholder="0" required>
                             <div>
                                 <button class="rounded" type="button">Add</button>
                                 <button class="rounded" type="button">Cancel</button>
                             </div>
                             <button class="rounded" type="submit">Confirm</button>
                         </form>
+                        <p>Items to add:</p>
                         <div class="alert">
                             <div class="additional-symbol"><p>+</p></div>
                             <p>Item added</p>
@@ -169,6 +179,10 @@
                         <div class="alert">
                             <div class="warning-symbol"><p>-</p></div>
                             <p>Item removed</p>
+                        </div>
+                        <div class="alert">
+                            <div class="attention-symbol"><p>!</p></div>
+                            <p>Invalid operation</p>
                         </div>
                     </div>
                 </div>
