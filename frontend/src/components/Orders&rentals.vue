@@ -149,11 +149,11 @@
                             <p>Item added</p>
                         </div>
                         <div class="alert">
-                            <div class="update-symbol"><p>↻</p></div>
+                            <div class="update-symbol"><p>i</p></div>
                             <p>Item updated</p>
                         </div>
                         <div class="alert">
-                            <div class="attention-symbol"><p>-</p></div>
+                            <div class="warning-symbol"><p>-</p></div>
                             <p>Item removed</p>
                         </div>
                     </div>

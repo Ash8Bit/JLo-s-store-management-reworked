@@ -133,14 +133,14 @@
                                 </div>
                             </li>
                             <li>
-                                <div class="update-symbol"><p>↻</p></div>
+                                <div class="update-symbol"><p>i</p></div>
                                 <div>
                                     <h4>Something</h4>
                                     <p>data</p>
                                 </div>
                             </li>
                             <li>
-                                <div class="attention-symbol"><p>-</p></div>
+                                <div class="warning-symbol"><p>-</p></div>
                                 <div>
                                     <h4>Something</h4>
                                     <p>data</p>

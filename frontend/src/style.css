@@ -1,11 +1,12 @@
 :root {
     --bg-color1: #fff;
-    --bg-color2:  #f8f4ef;
-    --bg-color3: #f45;
-    --bg-color4: #54f;
-    --bg-color5: #4d5;
-    --bg-color6: #6d263d;
-    --bg-color7:  #e9e9ed;
+    --bg-color2:  #e9e9ed;
+    --bg-color3:  #f8f4ef;
+    --bg-color4: #f45;
+    --bg-color5: #54f;
+    --bg-color6: #4d5;
+    --bg-color7: #fb5;
+    --bg-color8: #6d263d;
     --color1: #000;
     --color2: #fff;
     --color3: #e9e9ed;
@@ -14,7 +15,7 @@
 
 body {
     margin: 0;
-    background-color: var(--bg-color7);
+    background-color: var(--bg-color2);
 }
 
 main {
@@ -69,43 +70,35 @@ input, select:not(.table-container div select), button {
     margin-top: 1rem;
 }
 
-.attention-symbol {
+.attention-symbol, 
+.additional-symbol, 
+.update-symbol, 
+.warning-symbol {
     font-size: 24px;
     font-weight: bold;
-    color: var(--color1);
+    color: var(--color2);
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 50%;
+    border-radius: 8px;
     width: 32px;
     height: 32px;
+}
+
+.attention-symbol {  
     background-color: var(--bg-color7);
 }
 
 .additional-symbol {
-    font-size: 24px;
-    font-weight: bold;
-    color: var(--color1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    width: 32px;
-    height: 32px;
-    background-color: var(--bg-color7);
+    background-color: var(--bg-color6);
 }
 
 .update-symbol {
-    font-size: 24px;
-    font-weight: bold;
-    color: var(--color1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    width: 32px;
-    height: 32px;
-    background-color: var(--bg-color7);
+    background-color: var(--bg-color5);
+}
+
+.warning-symbol {
+    background-color: var(--bg-color4);
 }
 
 .column {
@@ -145,11 +138,11 @@ input, select:not(.table-container div select), button {
 }
 
 #update-button {
-    background-color: var(--bg-color7);
+    background-color: var(--bg-color5);
 }
 
 #delete-button {
-    background-color: var(--bg-color7);
+    background-color: var(--bg-color4);
 }
 
 /* Wrappers */
@@ -176,6 +169,7 @@ input, select:not(.table-container div select), button {
         gap: 1rem;
         margin-top: 2.5rem;
         padding: 0;
+        box-sizing: border-box;
     }
 
     li {
@@ -289,7 +283,7 @@ input, select:not(.table-container div select), button {
     width: 15rem;
     height: 100%;
     box-sizing: border-box;
-    background-color: var(--bg-color7);
+    background-color: var(--bg-color2);
 
     div h4, p {
         margin: 0;
@@ -420,7 +414,7 @@ input, select:not(.table-container div select), button {
         width: 24px;
         height: 24px;
         box-sizing: border-box;
-        background-color: var(--bg-color3);
+        background-color: var(--bg-color4);
     }
 }
 
@@ -435,7 +429,7 @@ input, select:not(.table-container div select), button {
 
     .bar {
         width: 10rem;
-        background-color: var(--bg-color7);
+        background-color: var(--bg-color2);
     }
 }
 
@@ -457,7 +451,7 @@ input, select:not(.table-container div select), button {
     .bar {
         border-radius: 0 999px 999px 0;
         height: 2.5rem;
-        background-color: var(--bg-color7);
+        background-color: var(--bg-color2);
     }
 }
 
