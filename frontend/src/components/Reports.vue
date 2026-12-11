@@ -43,12 +43,18 @@
         <section class="page-wrapper">
             <header>
                 <div>
-                    <h2>Reports</h2>
+                    <h2>Business and Management Reports</h2>
                     <p>Signed in as: </p>
                 </div>
-                <button id="drop-down-button" v-on:click="toggleMenu">
-                    <img :src="placeholderSvg" alt="drop-down">
-                </button>
+                <div class="header-settings">
+                    <img :src="placeholderSvg" alt="notifications">
+                    <div class="notification-count">
+                        <p>99+</p>
+                    </div>
+                    <button id="drop-down-button" v-on:click="toggleMenu">
+                        <img :src="placeholderSvg" alt="drop-down">
+                    </button>
+                </div>
             </header>
             
             <div class="page-container">
@@ -57,28 +63,28 @@
                         <div class="rounded metric-container">
                             <div>
                                 <h4>₱value</h4>
-                                <p>Sales revenue</p>
+                                <p>SALES REVENUE</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>₱value</h4>
-                                <p>Recievables</p>
+                                <p>RECIEVABLES</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>₱value</h4>
-                                <p>Total stock values</p>
+                                <p>STOCKS VALUE</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Active staffs</p>
+                                <p>ACTIVE STAFFS</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
@@ -87,7 +93,42 @@
                     <div class="sales-history-wrapper">
                         <div class="sales-history-container">
                             <h3>Revenue Distribution</h3>
-                            <div class="graph"></div>
+                            <div class="graph">
+                                <div class="line-container">
+                                    <h4>By Item Category:</h4>
+                                    <div class="line-item">
+                                            <p>Dress</p>
+                                            <div class="bar" style="width: 50%;"></div>
+                                            <p>50%</p>
+                                    </div>
+                                    <div class="line-item">
+                                            <p>Accessories</p>
+                                            <div class="bar" style="width: 50%;"></div>
+                                            <p>50%</p>
+                                    </div>
+                                    <div class="line-item">
+                                            <p>Others</p>
+                                            <div class="bar" style="width: 50%;"></div>
+                                            <p>50%</p>
+                                    </div>
+                                    <h4>By Type:</h4>
+                                    <div class="line-item">
+                                            <p>Retails</p>
+                                            <div class="bar" style="width: 50%;"></div>
+                                            <p>50%</p>
+                                    </div>
+                                    <div class="line-item">
+                                            <p>Rentals</p>
+                                            <div class="bar" style="width: 50%;"></div>
+                                            <p>50%</p>
+                                    </div>
+                                    <div class="line-item">
+                                            <p>Both</p>
+                                            <div class="bar" style="width: 50%;"></div>
+                                            <p>50%</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -97,13 +138,21 @@
                         <h3>Attention Needed!</h3>
                         <ul>
                             <li>
-                                <img :src="placeholderSvg" alt="notice">
+                                <div class="attention-symbol"><p>!</p></div>
+                                <div>
+                                    <h4>Something</h4>
+                                    <p>data</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="attention-symbol"><p>!</p></div>
                                 <div>
                                     <h4>Something</h4>
                                     <p>data</p>
                                 </div>
                             </li>
                         </ul>
+                        <p>No work needed.</p>
                     </div>
                 </div>
             </div>

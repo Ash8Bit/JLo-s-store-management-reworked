@@ -45,9 +45,15 @@
                     <h2>Transactions Management</h2>
                     <p>Signed in as: </p>
                 </div>
-                <button id="drop-down-button" v-on:click="toggleMenu">
-                    <img :src="placeholderSvg" alt="drop-down">
-                </button>
+                <div class="header-settings">
+                    <img :src="placeholderSvg" alt="notifications">
+                    <div class="notification-count">
+                        <p>99+</p>
+                    </div>
+                    <button id="drop-down-button" v-on:click="toggleMenu">
+                        <img :src="placeholderSvg" alt="drop-down">
+                    </button>
+                </div>
             </header>
             
             <div class="page-container">
@@ -56,28 +62,28 @@
                         <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Completed</p>
+                                <p>COMPLETED</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Pending</p>
+                                <p>PENDING</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Due</p>
+                                <p>DUE</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Total orders</p>
+                                <p>TOTAL ORDERS</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
@@ -86,7 +92,7 @@
                     <div class="table-wrapper">
                         <div class="table-container">
                             <div>
-                                <h3>Orders and Transactions List</h3>
+                                <h3>Orders and Rentals List</h3>
                                 <select class="rounded">
                                     <option value="" disabled selected>Filter</option>
                                     <option value="complete">Completed</option>
@@ -119,6 +125,7 @@
                                     </tr>
                                 </tbody>
                             </table>
+                            <p>No orders or rentals found in transaction.</p>
                         </div>
                     </div>
                 </div>
@@ -137,6 +144,18 @@
                             </div>
                             <button class="rounded" type="submit">Confirm</button>
                         </form>
+                        <div class="alert">
+                            <div class="additional-symbol"><p>+</p></div>
+                            <p>Item added</p>
+                        </div>
+                        <div class="alert">
+                            <div class="update-symbol"><p>↻</p></div>
+                            <p>Item updated</p>
+                        </div>
+                        <div class="alert">
+                            <div class="attention-symbol"><p>-</p></div>
+                            <p>Item removed</p>
+                        </div>
                     </div>
                 </div>
             </div>

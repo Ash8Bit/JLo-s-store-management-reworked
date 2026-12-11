@@ -12,7 +12,7 @@ import Customers from './components/Customers.vue'
 import Reports from './components/Reports.vue'
 
 const routes = [
-    { path: '/', name: 'login', component: Login },
+    { path: '/store/login', name: 'login', component: Login },
     { path: '/store/dashboard', name: 'dashboard', component: Dashboard },
     { path: '/store/inventory', name: 'inventory', component: Inventory },
     { path: '/store/orders&rentals', name: 'orders&rentals', component: OrdersRentals },

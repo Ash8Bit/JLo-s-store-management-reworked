@@ -45,9 +45,15 @@
                     <h2>Customers List</h2>
                     <p>Signed in as: </p>
                 </div>
-                <button id="drop-down-button" v-on:click="toggleMenu">
-                    <img :src="placeholderSvg" alt="drop-down">
-                </button>
+                <div class="header-settings">
+                    <img :src="placeholderSvg" alt="notifications">
+                    <div class="notification-count">
+                        <p>99+</p>
+                    </div>
+                    <button id="drop-down-button" v-on:click="toggleMenu">
+                        <img :src="placeholderSvg" alt="drop-down">
+                    </button>
+                </div>
             </header>
             
             <div class="page-container">
@@ -56,21 +62,21 @@
                         <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Active</p>
+                                <p>ACTIVE</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Inactive</p>
+                                <p>INACTIVE</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Total customers</p>
+                                <p>CUSTOMERS</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
@@ -92,6 +98,7 @@
                                     <tr>
                                         <td>Customer id</td>
                                         <td>Name</td>
+                                        <td>Contacts</td>
                                         <td>Total amount spent</td>
                                         <td>Status</td>
                                     </tr>
@@ -102,9 +109,11 @@
                                         <td>data</td>
                                         <td>data</td>
                                         <td>data</td>
+                                        <td>data</td>
                                     </tr>
                                 </tbody>
                             </table>
+                            <p>No customers found in list.</p>
                         </div>
                     </div>
                 </div>

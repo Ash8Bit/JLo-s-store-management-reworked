@@ -45,9 +45,15 @@
                     <h2>Inventory Management</h2>
                     <p>Signed in as: </p>
                 </div>
-                <button id="drop-down-button" v-on:click="toggleMenu">
-                    <img :src="placeholderSvg" alt="drop-down">
-                </button>
+                <div class="header-settings">
+                    <img :src="placeholderSvg" alt="notifications">
+                    <div class="notification-count">
+                        <p>99+</p>
+                    </div>
+                    <button id="drop-down-button" v-on:click="toggleMenu">
+                        <img :src="placeholderSvg" alt="drop-down">
+                    </button>
+                </div>
             </header>
             
             <div class="page-container">
@@ -56,28 +62,28 @@
                         <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>In stock</p>
+                                <p>IN STOCK</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Out stock</p>
+                                <p>OUT STOCK</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Low stock</p>
+                                <p>LOW STOCK</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Total Stock</p>
+                                <p>TOTAL STOCK</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
@@ -87,7 +93,7 @@
                         <div class="table-container">
                             <div>
                                 <h3>Inventory Stocks</h3>
-                                <select class="rounded">
+                                <select>
                                     <option value="" disabled selected>Filter</option>
                                     <option value="instock">In stock</option>
                                     <option value="outstock">Out stock</option>
@@ -119,6 +125,7 @@
                                     </tr>
                                 </tbody>
                             </table>
+                            <p>No item in found in stock.</p>
                         </div>
                     </div>
                 </div>
@@ -151,6 +158,18 @@
                             </div>
                             <button class="rounded" type="submit">Confirm</button>
                         </form>
+                        <div class="alert">
+                            <div class="additional-symbol"><p>+</p></div>
+                            <p>Item added</p>
+                        </div>
+                        <div class="alert">
+                            <div class="update-symbol"><p>↻</p></div>
+                            <p>Item updated</p>
+                        </div>
+                        <div class="alert">
+                            <div class="attention-symbol"><p>-</p></div>
+                            <p>Item removed</p>
+                        </div>
                     </div>
                 </div>
             </div>

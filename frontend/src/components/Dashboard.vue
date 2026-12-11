@@ -45,9 +45,15 @@
                     <h2>Store Overview</h2>
                     <p>Signed in as: </p>
                 </div>
-                <button id="drop-down-button" v-on:click="toggleMenu">
-                    <img :src="placeholderSvg" alt="drop-down">
-                </button>
+                <div class="header-settings">
+                    <img :src="placeholderSvg" alt="notifications">
+                    <div class="notification-count">
+                        <p>99+</p>
+                    </div>
+                    <button id="drop-down-button" v-on:click="toggleMenu">
+                        <img :src="placeholderSvg" alt="drop-down">
+                    </button>
+                </div>
             </header>
             
             <div class="page-container">
@@ -56,21 +62,21 @@
                         <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Total stocks</p>
+                                <p>TOTAL STOCKS</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Total orders</p>
+                                <p>TOTAL ORDERS</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>value</h4>
-                                <p>Total customers</p>
+                                <p>CUSTOMERS</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
@@ -79,7 +85,38 @@
                     <div class="sales-history-wrapper">
                         <div class="sales-history-container">
                             <h3>Sales History</h3>
-                            <div class="graph"></div>
+                            <div class="column graph">
+                                <div class="line-value-container">
+                                    <p>1000000</p>
+                                    <p>800000</p>
+                                    <p>600000</p>
+                                    <p>400000</p>
+                                    <p>200000</p>
+                                    <p>0</p>
+                                </div>
+                                <div class="frame">
+                                    <div class="column-item">
+                                        <div class="bar" style="height: 50%;"></div>
+                                        <p>2022</p>
+                                    </div>
+                                    <div class="column-item">
+                                        <div class="bar" style="height: 50%;"></div>
+                                        <p>2023</p>
+                                    </div>
+                                    <div class="column-item">
+                                        <div class="bar" style="height: 50%;"></div>
+                                        <p>2024</p>
+                                    </div>
+                                    <div class="column-item">
+                                        <div class="bar" style="height: 50%;"></div>
+                                        <p>2025</p>
+                                    </div>
+                                    <div class="column-item">
+                                        <div class="bar" style="height: 50%;"></div>
+                                        <p>2026</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -89,13 +126,28 @@
                         <h3>Recent Activities</h3>
                         <ul>
                             <li>
-                                <img :src="placeholderSvg" alt="notice">
+                                <div class="additional-symbol"><p>+</p></div>
+                                <div>
+                                    <h4>Something</h4>
+                                    <p>data</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="update-symbol"><p>↻</p></div>
+                                <div>
+                                    <h4>Something</h4>
+                                    <p>data</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="attention-symbol"><p>-</p></div>
                                 <div>
                                     <h4>Something</h4>
                                     <p>data</p>
                                 </div>
                             </li>
                         </ul>
+                        <p>No activities were made.</p>
                     </div>
                 </div>
             </div>
