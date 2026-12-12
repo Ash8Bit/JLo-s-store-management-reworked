@@ -1,6 +1,6 @@
 <script setup>
     import placeholderSvg from '../assets/placeholder.svg'
-    import { toggleMenu } from '../main';
+    import { toggleSection } from '../main';
 </script>
 
 <template>
@@ -8,7 +8,7 @@
         <aside class="menu-wrapper">
             <header>
                 <h2>JLO'S BOUTIQUE</h2>
-                <P>STORE MANAGEMENT</P>
+                <p>STORE MANAGEMENT</p>
             </header>
             <nav>
                 <ul>
@@ -54,7 +54,7 @@
                     <div class="notification-count">
                         <p>99+</p>
                     </div>
-                    <button id="drop-down-button" v-on:click="toggleMenu">
+                    <button id="drop-down-button" v-on:click="toggleSection('menu')">
                         <img :src="placeholderSvg" alt="drop-down">
                     </button>
                 </div>

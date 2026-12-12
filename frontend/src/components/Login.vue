@@ -1,49 +1,50 @@
 <script setup>
     import placeholderSvg from '../assets/placeholder.svg'
-    import { RouterLink } from 'vue-router';
+    import { ref } from 'vue';
+    import { RouterLink } from 'vue-router'
+    import { toggleSection } from '../main'
+
+    const alertIsVisible = ref(true)
 </script>
 
 <template>
     <main>
         <section class="login-wrapper">
             <div class="rounded login-container">
+                <img :src="placeholderSvg" alt="logo">
                 <h2>JLO'S STORE MANAGEMENT</h2>
-                <p>Sign in to manage store</p>
+                <p>Staffs are required to sign in to manage store operations.</p>
                 <form>
-                    <input type="text" placeholder="Username">
-                    <input type="password" placeholder="Password">
-                    <div>
-                        <label for="remember-user">
-                            <input type="checkbox">
-                            Remember me
-                        </label>
-                        <RouterLink class="router-link" to="forgot">Forgot password?</RouterLink>
-                    </div>
-                    <div class="alert" style="display: none;">
-                        <div class="attention-symbol">
-                            <p>!</p>
-                        </div>
-                        <div>
-                            <h3>Error</h3>
-                            <p>Value</p>
-                        </div>
-                    </div>
-                    <div class="alert">
-                        <div class="warning-symbol">
-                            <p>!</p>
-                        </div>
-                        <div>
-                            <h3>Error</h3>
-                            <p>Value</p>
-                        </div>
-                    </div>
+                    <label for="userName">Username:<input type="text" required></label>
+                    <label for="password">Password:<input type="password" required></label>
                     <button class="rounded" type="submit">Sign in</button>
-                    <strong>Staffs only!</strong>
+                    <button id="text-button" v-on:click="toggleSection('loginSection')" type="button">Forgot Password?</button>
                 </form>
-                <RouterLink to="/store/dashboard">move</RouterLink>
+                <div class="alert" v-show="alertIsVisible">
+                    <div class="attention-symbol"><p>!</p></div>
+                    <div>
+                        <h3>ERROR:</h3>
+                        <p>Connection to database wasnt established</p>
+                    </div>
+                </div>
             </div>
-             <div>
-                <p>Reworked pre-alpha version: 1.0</p>
+        </section>
+        <section class="forgot-password-wrapper">
+            <div class="rounded forgot-password-container">
+                <h2>Forgot Password?</h2>
+                <p>Enter email to reset password</p>
+                <form @submit.prevent="toggleSection('promptSection')">
+                    <label for="userEmail">Email:<input type="text" required></label>
+                    <button class="rounded" type="submit">Send now</button>
+                    <button id="text-button" v-on:click="toggleSection('forgotSection')" type="button">Cancel request</button>
+                </form>
+            </div>
+        </section>
+        <section class="message-wrapper">
+            <div class="rounded message-container">
+                <h1>Request Sent!</h1> 
+                <p>Please wait for your response</p>
+                <button id="text-button" v-on:click="toggleSection('forgotSection')" type="button">Back to login</button>
             </div>
         </section>
     </main>

@@ -25,7 +25,9 @@ main {
     box-sizing: border-box;
 }
 
-input, select:not(.table-container div select), button {
+input, 
+select:not(.table-container div select), 
+button {
     padding: 0.5rem 1rem;
     border: 1px solid var(--bg-color2);
 }
@@ -119,15 +121,21 @@ input, select:not(.table-container div select), button {
     }
 }
 
-#drop-down-button {
+#drop-down-button, 
+#update-button,
+#delete-button,
+#text-button {
     cursor: pointer;
+}
+
+#drop-down-button {
     display: none;
     background-color: transparent;
     border: none;
 }
 
-#update-button, #delete-button {
-    cursor: pointer;
+#update-button, 
+#delete-button {
     border: none;
     box-sizing: border-box;
 
@@ -145,7 +153,14 @@ input, select:not(.table-container div select), button {
     background-color: var(--bg-color4);
 }
 
-.staff, .manager, .admin {
+#text-button {
+    background-color: transparent;
+    border: none;
+}
+
+.staff,
+.manager, 
+.admin {
     font-weight: bold;
     font-variant: small-caps;
     color: var(--color2);
@@ -166,10 +181,19 @@ input, select:not(.table-container div select), button {
     background-color: var(--bg-color4);
 }
 
+.toggle {
+    display: none !important;
+}
+
+.un-toggle {
+    display: flex !important;
+}
+
 /* Wrappers */
 
-.login-wrapper, .message-wrapper {
-    display: flex;
+.login-wrapper, 
+.forgot-password-wrapper, 
+.message-wrapper {
     flex-direction: column;
     align-items: center;
     width: 100vw;
@@ -177,7 +201,18 @@ input, select:not(.table-container div select), button {
     box-sizing: border-box;
 }
 
+.login-wrapper {
+    display: flex;
+}
+
+.forgot-password-wrapper,
+.message-wrapper {
+    display: none;
+}
+
 .menu-wrapper {
+    display: flex;
+    flex-direction: column;
     padding: 1rem;
     width: 25rem;
     height: 100%;
@@ -229,14 +264,16 @@ input, select:not(.table-container div select), button {
     background-color: var(--bg-color1);
 }
 
-.sales-history-wrapper, .table-wrapper {
+.sales-history-wrapper, 
+.table-wrapper {
     padding: 1rem;
     height: 76.5%;
     box-sizing: border-box;
     background-color: var(--bg-color1);
 }
 
-.notice-wrapper, .form-wrapper {
+.notice-wrapper, 
+.form-wrapper {
     padding: 1rem;
     width: 30rem;
     box-sizing: border-box;
@@ -251,30 +288,62 @@ input, select:not(.table-container div select), button {
 
 /* Containers */
 
-.login-container {
-    margin: 5rem auto;
+.login-container, 
+.forgot-password-container {
+    display: flex;
+    flex-direction: column;
+    margin: auto;
     padding: 1rem 2.5rem;
     width: 40rem;
-    height: 52rem;
     box-sizing: border-box;
-    background-color: var(--bg-color1);  
-    
+    background-color: var(--bg-color1); 
+
+    img, 
+    h2, 
+    p {
+        text-align: center;
+        align-self: center;
+    }   
+
+    p {
+        margin-top: 0;
+    }
+
+    img {
+        margin-top: 4rem;
+        width: 128px;
+        height: 128px;
+    }
+
     form {
         display: flex;
         flex-direction: column;
-        gap: 1.5rem;
+        gap: 0.75rem;
         margin-top: 1.5rem;
-
-        div:not(.alert, .alert div, .alert .symbol) {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .alert {
-            visibility: visible;
-        }
     }
+
+    form label {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        box-sizing: border-box;
+    }
+
+    form button {
+        margin-top: 0.75rem;
+    }
+
+    #text-button {
+        margin-top: 0;
+    }
+}
+
+.login-container {
+    height: 40.5rem;
+}
+
+.forgot-password-container {
+    height: 24.5rem;
 }
 
 .message-container {
@@ -489,10 +558,12 @@ input, select:not(.table-container div select), button {
     .login-container {
         padding: 1.75rem 1.5rem;
         width: 20rem;
-        height: 30rem;
+        height: 35rem;
 
-        form .alert {
-            top: 48%;
+        img {
+            margin-top: 1rem;
+            width: 80px;
+            height: 80px;
         }
     }
 
@@ -505,11 +576,6 @@ input, select:not(.table-container div select), button {
         position: fixed;
         display: none;
         width: 75%;
-    }
-
-    .menu-wrapper.toggled {
-        position: fixed;
-        display: block !important;
     }
 
     .page-container {
