@@ -1,22 +1,42 @@
 <script setup>
     import placeholderSvg from '../assets/placeholder.svg'
-    import { onMounted, ref } from 'vue'
+    import { onMounted, reactive, toRaw, ref } from 'vue'
     import { useRouter } from 'vue-router'
-    import { toggleSection, getRequest } from '../main'
+    import { toggleSection, getRequest, postRequest, putRequest, deleteRequest } from '../main'
 
     const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000'
-    const address = `${API_URL}/api/inventory`
+    const address = `${API_URL}/api/orders&rentals`
     const router = useRouter()
     const errorMessage = ref(null)
 
+    const orderOption = ref('all')
     const username = ref('')
     const role = ref('')
     const notices = ref(0)
+    const metrics = ref(null)
+    const orders = ref(null)
+
+    const payload = ref(null)
+
+    async function filterOption() {
+        payload.value = { option: orderOption.value }
+        const { data, error } = await postRequest(address, toRaw(payload.value))
+
+        if (data.value && !error.value) {
+            orders.value = data.value.orders
+        } else {
+            errorMessage.value = error.value
+        }
+    }
 
     onMounted(async () => {
         const { data, error } = await getRequest(address)        
         if (data.value && !error.value) {
-            
+            username.value = data.value.userName
+            role.value = data.value.userRole
+            metrics.value = data.value.metrics
+            notices.value = data.value.notices
+            orders.value = data.value.orders
         } else {
             errorMessage.value = error.value
         }
@@ -60,7 +80,7 @@
                         <img :src="placeholderSvg" alt="dashboard icon">
                         <RouterLink class="router-link" to="reports">Reports</RouterLink>
                     </li>
-                    <li>
+                    <li v-if="role === 'ADMIN' || role === 'MANAGER'">
                         <img :src="placeholderSvg" alt="dashboard icon">
                         <RouterLink class="router-link" to="staffs">Staffs</RouterLink>
                     </li>
@@ -75,12 +95,13 @@
             <header>
                 <div>
                     <h2>Transactions Management</h2>
-                    <p>Signed in as: user <span class="admin">admin</span></p>
+                    <p>Signed in as: {{ username }} <span :class="role.toLocaleLowerCase()">{{ role }}</span></p>
                 </div>
                 <div class="header-settings">
                     <img :src="placeholderSvg" alt="notifications">
                     <div class="notification-count">
-                        <p>99+</p>
+                        <p v-if="notices < 100">{{ notices }}</p>
+                        <p v-else>99+</p>
                     </div>
                     <button id="drop-down-button" v-on:click="toggleSection('menu')">
                         <img :src="placeholderSvg" alt="drop-down">
@@ -93,28 +114,28 @@
                     <div class="metric-wrapper">
                         <div class="rounded metric-container">
                             <div>
-                                <h4>value</h4>
+                                <h4>{{ metrics?.completed }}</h4>
                                 <p>COMPLETED</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
-                                <h4>value</h4>
+                                <h4>{{ metrics?.pending }}</h4>
                                 <p>PENDING</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
-                                <h4>value</h4>
+                                <h4>{{ metrics?.due }}</h4>
                                 <p>DUE</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
-                                <h4>value</h4>
+                                <h4>{{ metrics?.orders }}</h4>
                                 <p>TOTAL ORDERS</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
@@ -125,10 +146,10 @@
                         <div class="table-container">
                             <div>
                                 <h3>Orders and Rentals List</h3>
-                                <select class="rounded">
+                                <select v-model="orderOption" v-on:change="filterOption()">
                                     <option value="" disabled selected>Filter</option>
                                     <option value="all">All</option>
-                                    <option value="complete">Completed</option>
+                                    <option value="completed">Completed</option>
                                     <option value="cancelled">Cancelled</option>
                                     <option value="pending">Pending</option>
                                     <option value="due">Due</option>
@@ -141,30 +162,33 @@
                                         <td>Item id</td>
                                         <td>Type</td>
                                         <td>Status</td>
-                                        <td>Actions</td>
+                                        <!-- <td>Actions</td> -->
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>data</td>
-                                        <td>data</td>
-                                        <td>data</td>
-                                        <td>data</td>
-                                        <td class="action-buttons">
+                                <tbody v-if="orders">
+                                    <tr v-for="order in orders">
+                                        <td>{{ order.order_id }}</td>
+                                        <td>{{ order.inventory_id }}</td>
+                                        <td>{{ order.type }}</td>
+                                        <td>{{ order.status }}</td>
+                                        <!-- <td class="action-buttons">
                                             <div>
                                                 <button class="rounded" id="update-button"><img :src="placeholderSvg" alt="actions"></button>
                                                 <button class="rounded" id="delete-button"><img :src="placeholderSvg" alt="actions"></button>                                            
                                             </div>
-                                        </td>
+
+                                            planned for the future 
+
+                                        </td> -->
                                     </tr>
                                 </tbody>
+                                <p v-else>No orders found in transaction.</p>
                             </table>
-                            <p>No orders or rentals found in transaction.</p>
                         </div>
                     </div>
                 </div>
 
-                <div class="form-wrapper">
+                <div class="form-wrapper" style="display: none;"> 
                     <div class="form-container">
                         <h3>Add New Orders to Transaction</h3>
                         <form>
@@ -181,22 +205,6 @@
                             <button class="rounded" type="submit">Confirm</button>
                         </form>
                         <p>Orders to add: </p>
-                        <div class="alert">
-                            <div class="additional-symbol"><p>+</p></div>
-                            <p>Item added</p>
-                        </div>
-                        <div class="alert">
-                            <div class="update-symbol"><p>i</p></div>
-                            <p>Item updated</p>
-                        </div>
-                        <div class="alert">
-                            <div class="warning-symbol"><p>-</p></div>
-                            <p>Item removed</p>
-                        </div>
-                        <div class="alert">
-                            <div class="attention-symbol"><p>!</p></div>
-                            <p>Invalid operation</p>
-                        </div>
                     </div>
                 </div>
             </div>

@@ -165,6 +165,7 @@ def inventory():
             }), 200
 
         elif request.method == 'POST':
+            # case 1: user choose to filter
             if 'option' in payload:
                 filter_option = payload.get('option', 'all')
                 if filter_option != 'all':
@@ -175,8 +176,12 @@ def inventory():
                     cur.execute("SELECT id, name, quantity_in_hand, status FROM inventory")
     
                 items = cur.fetchall()
-                return jsonify({'list': items}), 200
+                return jsonify({
+                    'message': 'Items sorted succesfully.',
+                    'list': items or None
+                }), 200
 
+            # casae 2: user choose to create
             new_items = payload.get('items')
             for item in new_items:
                 quantity = item['quantity']
@@ -246,6 +251,96 @@ def inventory():
         print(f"Database error [{e.pgcode}]: {e.pgerror}")
         return jsonify({'error': 'Database error'}), 500
     
+    finally:
+        if cur:
+            cur.close()
+        if conn:
+            conn.close()
+
+@app.route('/api/orders&rentals', methods=['POST', 'GET'])
+def orders_rentals():
+    conn = None
+    metrics = {}
+    notices = 0
+    orders = []
+    payload = request.get_json(silent=True) or {}
+
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor(cursor_factory=RealDictCursor)
+
+        if request.method == 'GET':
+            cur.execute("""
+                SELECT COUNT(*) AS result FROM order_line AS ol JOIN orders AS os
+                ON os.id = ol.order_id WHERE status = 'COMPLETED'
+            """)
+            metrics.setdefault('completed', cur.fetchone()['result'])
+
+            cur.execute("""
+                SELECT COUNT(*) AS result FROM order_line AS ol JOIN orders AS os
+                ON os.id = ol.order_id WHERE status = 'PENDING'
+            """)
+            metrics.setdefault('pending', cur.fetchone()['result'])
+
+            cur.execute("""
+                SELECT COUNT(*) AS result FROM order_line AS ol JOIN orders AS os
+                ON os.id = ol.order_id WHERE status = 'DUE'
+            """)
+            metrics.setdefault('due', cur.fetchone()['result'])
+
+            cur.execute("SELECT COUNT(*) AS result FROM orders")
+            metrics.setdefault('orders', cur.fetchone()['result'])
+
+            cur.execute("""
+                SELECT ol.order_id, ol.inventory_id, i.type, os.status FROM order_line AS ol
+                JOIN orders AS os ON os.id = ol.order_id
+                JOIN inventory AS i ON i.id = inventory_id
+            """)
+            orders = cur.fetchall()
+
+            cur.execute("SELECT COUNT(*) AS result FROM staff_notice")
+            notices = cur.fetchone()['result']
+
+            return jsonify({
+                'message': 'connection successfully established.',
+                'userName': session['user_name'],
+                'userRole': session['user_role'],
+                'metrics': metrics,
+                'orders': orders or None,
+                'notices': notices
+            })
+
+        else:
+            if 'option' in payload:
+                filter_option = payload.get('option', 'all')
+
+                print(filter_option.upper())
+
+                if filter_option != 'all':
+                    cur.execute("""
+                        SELECT ol.order_id, ol.inventory_id, i.type, os.status FROM order_line AS ol
+                        JOIN orders AS os ON os.id = ol.order_id
+                        JOIN inventory AS i ON i.id = inventory_id WHERE os.status = %s
+                    """, (filter_option.upper(),))
+                else:
+                    cur.execute("""
+                        SELECT ol.order_id, ol.inventory_id, i.type, os.status FROM order_line AS ol
+                        JOIN orders AS os ON os.id = ol.order_id
+                        JOIN inventory AS i ON i.id = inventory_id
+                    """)
+
+                orders = cur.fetchall()                
+                print(orders)
+                return jsonify({
+                    'message': 'Items sorted succesfully.',
+                    'orders': orders or None
+                }), 200
+    except psycopg2.Error as e:
+        if conn:
+            conn.rollback()
+        print(f"Database error [{e.pgcode}]: {e.pgerror}")
+        return jsonify({'error': 'Database error'}), 500
+
     finally:
         if cur:
             cur.close()
