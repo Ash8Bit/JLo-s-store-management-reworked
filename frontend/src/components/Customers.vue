@@ -1,22 +1,42 @@
 <script setup>
     import placeholderSvg from '../assets/placeholder.svg'
-    import { onMounted, ref } from 'vue'
+    import { onMounted, reactive, toRaw, ref } from 'vue'
     import { useRouter } from 'vue-router'
-    import { toggleSection, getRequest } from '../main'
+    import { toggleSection, getRequest, postRequest, putRequest, deleteRequest } from '../main'
 
     const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000'
-    const address = `${API_URL}/api/inventory`
+    const address = `${API_URL}/api/customers`
     const router = useRouter()
     const errorMessage = ref(null)
 
+    const customerOption = ref('all')
     const username = ref('')
     const role = ref('')
     const notices = ref(0)
+    const metrics = ref(null)
+    const customers = ref(null)
+
+    const payload = ref(null)
+
+    async function filterOption() {
+        payload.value = { option: customerOption.value }
+        const { data, error } = await postRequest(address, toRaw(payload.value))
+
+        if (data.value && !error.value) {
+            customers.value = data.value.customers
+        } else {
+            errorMessage.value = error.value
+        }
+    }
 
     onMounted(async () => {
         const { data, error } = await getRequest(address)        
         if (data.value && !error.value) {
-            
+            username.value = data.value.userName
+            role.value = data.value.userRole
+            metrics.value = data.value.metrics
+            notices.value = data.value.notices
+            customers.value = data.value.customers
         } else {
             errorMessage.value = error.value
         }
@@ -60,7 +80,7 @@
                         <img :src="placeholderSvg" alt="dashboard icon">
                         <RouterLink class="router-link" to="reports">Reports</RouterLink>
                     </li>
-                    <li>
+                    <li v-if="role === 'ADMIN' || role === 'MANAGER'">
                         <img :src="placeholderSvg" alt="dashboard icon">
                         <RouterLink class="router-link" to="staffs">Staffs</RouterLink>
                     </li>
@@ -75,12 +95,13 @@
             <header>
                 <div>
                     <h2>Customers List</h2>
-                    <p>Signed in as: user <span class="admin">admin</span></p>
+                    <p>Signed in as: {{ username }} <span :class="role.toLocaleLowerCase()">{{ role }}</span></p>
                 </div>
                 <div class="header-settings">
                     <img :src="placeholderSvg" alt="notifications">
                     <div class="notification-count">
-                        <p>99+</p>
+                        <p v-if="notices < 100">{{ notices }}</p>
+                        <p v-else>99+</p>
                     </div>
                     <button id="drop-down-button" v-on:click="toggleSection('menu')">
                         <img :src="placeholderSvg" alt="drop-down">
@@ -93,21 +114,21 @@
                     <div class="metric-wrapper">
                         <div class="rounded metric-container">
                             <div>
-                                <h4>value</h4>
+                                <h4>{{ metrics?.active }}</h4>
                                 <p>ACTIVE</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
-                                <h4>value</h4>
+                                <h4>{{ metrics?.inactive }}</h4>
                                 <p>INACTIVE</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
-                                <h4>value</h4>
+                                <h4>{{ metrics?.customers }}</h4>
                                 <p>CUSTOMERS</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
@@ -118,14 +139,15 @@
                         <div class="table-container">
                             <div>
                                 <h3>Customers Information</h3>
-                                <select class="rounded">
+                                <select v-model="customerOption" v-on:change="filterOption()">
                                     <option value="" disabled selected>Filter</option>
+                                    <option value="all">All</option>
                                     <option value="active">Active</option>
-                                    <option value="inactve">Inactive</option>
+                                    <option value="inactive">Inactive</option>
                                     <option value="due">Due</option>
                                 </select>
                             </div>
-                            <table>
+                            <table v-if="customers">
                                 <thead>
                                     <tr>
                                         <td>Customer id</td>
@@ -136,16 +158,16 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td>data</td>
-                                        <td>data</td>
-                                        <td>data</td>
-                                        <td>data</td>
-                                        <td>data</td>
+                                    <tr v-for="customer in customers">
+                                        <td>{{ customer.id }}</td>
+                                        <td>{{ customer.name }}</td>
+                                        <td>{{ customer.contacts }}</td>
+                                        <td>{{ customer.total_spent }}</td>
+                                        <td>{{ customer.status }}</td>
                                     </tr>
                                 </tbody>
                             </table>
-                            <p>No customers found in list.</p>
+                            <p v-else>No customers found.</p>
                         </div>
                     </div>
                 </div>

@@ -314,9 +314,12 @@ def orders_rentals():
             if 'option' in payload:
                 filter_option = payload.get('option', 'all')
 
-                print(filter_option.upper())
-
-                if filter_option != 'all':
+                if filter_option == 'due':
+                    cur.execute("""
+                        SELECT c.id, c.name, c.contacts, c.total_spent, c.status FROM orders AS os
+                        JOIN customers AS c ON c.id = os.customer_id WHERE os.status = 'DUE'
+                    """)
+                elif filter_option != 'all':
                     cur.execute("""
                         SELECT ol.order_id, ol.inventory_id, i.type, os.status FROM order_line AS ol
                         JOIN orders AS os ON os.id = ol.order_id
@@ -330,10 +333,77 @@ def orders_rentals():
                     """)
 
                 orders = cur.fetchall()                
-                print(orders)
                 return jsonify({
                     'message': 'Items sorted succesfully.',
                     'orders': orders or None
+                }), 200
+    except psycopg2.Error as e:
+        if conn:
+            conn.rollback()
+        print(f"Database error [{e.pgcode}]: {e.pgerror}")
+        return jsonify({'error': 'Database error'}), 500
+
+    finally:
+        if cur:
+            cur.close()
+        if conn:
+            conn.close()
+
+@app.route('/api/customers', methods=['POST', 'GET'])
+def customers():
+    conn = None
+    metrics = {}
+    notices = 0
+    customers = []
+    payload = request.get_json(silent=True) or {}
+
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor(cursor_factory=RealDictCursor)
+
+        if request.method == 'GET':
+            cur.execute("SELECT COUNT(*) AS result FROM customers WHERE status = 'ACTIVE'")
+            metrics.setdefault('active', cur.fetchone()['result'])
+    
+            cur.execute("SELECT COUNT(*) AS result FROM customers WHERE status = 'INACTIVE'")
+            metrics.setdefault('inactive', cur.fetchone()['result'])
+    
+            cur.execute("SELECT COUNT(*) AS result FROM customers")
+            metrics.setdefault('customers', cur.fetchone()['result'])
+    
+            cur.execute("SELECT id, name, contacts, total_spent, status FROM customers")
+            customers = cur.fetchall()
+    
+            cur.execute("SELECT COUNT(*) AS result FROM staff_notice")
+            notices = cur.fetchone()['result']
+
+            return jsonify({
+                'message': 'connection successfully established.',
+                'userName': session['user_name'],
+                'userRole': session['user_role'],
+                'metrics': metrics,
+                'customers': customers or None,
+                'notices': notices
+            })
+
+        else:
+            if 'option' in payload:
+                filter_option = payload.get('option', 'all')
+                print(filter_option)
+
+                if filter_option != 'all':
+                    cur.execute("""
+                        SELECT id, name, contacts, total_spent, status 
+                        FROM customers WHERE status = %s
+                    """, (filter_option.upper(),))
+                else:
+                    cur.execute("SELECT id, name, contacts, total_spent, status FROM customers")
+
+                customers = cur.fetchall()                
+                print(len(customers))
+                return jsonify({
+                    'message': 'Customers sorted succesfully.',
+                    'customers': customers or None
                 }), 200
     except psycopg2.Error as e:
         if conn:
