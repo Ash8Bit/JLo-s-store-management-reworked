@@ -1,10 +1,36 @@
 <script setup>
     import placeholderSvg from '../assets/placeholder.svg'
-    import { ref } from 'vue';
-    import { RouterLink } from 'vue-router'
-    import { toggleSection } from '../main'
+    import { useRouter } from 'vue-router'
+    import { ref, onMounted } from 'vue'
+    import { toggleSection, getRequest, postRequest } from '../main'
 
-    const alertIsVisible = ref(true)
+    const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000'
+    const address = `${API_URL}/api/login`
+    const router = useRouter()
+
+    const errorMessage = ref(null)
+    const username = ref('')
+    const password = ref('')
+
+    onMounted(async () => {
+        const { data, error, loading } = await getRequest(address)        
+        if (error.value) {
+            errorMessage.value = error.value
+        }
+    })
+
+    const handleLogin = async () => {
+        const payload ={
+            username: username.value,
+            password: password.value,
+        }
+        const { data, error, loading } = await postRequest(address, payload)
+        if (data.value && !error.value) {
+            router.push('/store/dashboard')
+        } else {
+            errorMessage.value = error.value
+        }
+    }
 </script>
 
 <template>
@@ -14,18 +40,15 @@
                 <img :src="placeholderSvg" alt="logo">
                 <h2>JLO'S STORE MANAGEMENT</h2>
                 <p>Staffs are required to sign in to manage store operations.</p>
-                <form>
-                    <label for="userName">Username:<input type="text" required></label>
-                    <label for="password">Password:<input type="password" required></label>
+                <form @submit.prevent="handleLogin">
+                    <label for="userName">Username:<input v-model="username" type="text" required></label>
+                    <label for="password">Password:<input v-model="password" type="password" required></label>
                     <button class="rounded" type="submit">Sign in</button>
                     <button id="text-button" v-on:click="toggleSection('loginSection')" type="button">Forgot Password?</button>
                 </form>
-                <div class="alert" v-show="alertIsVisible">
+                <div class="alert" v-show="errorMessage">
                     <div class="attention-symbol"><p>!</p></div>
-                    <div>
-                        <h3>ERROR:</h3>
-                        <p>Connection to database wasnt established</p>
-                    </div>
+                    <p>{{ errorMessage }}</p>
                 </div>
             </div>
         </section>

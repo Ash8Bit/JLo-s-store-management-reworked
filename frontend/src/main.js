@@ -1,5 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router';
-import { createApp } from 'vue'
+import { createRouter, createWebHistory, useRouter } from 'vue-router';
+import { createApp, ref } from 'vue'
 import App from './App.vue';
 import './style.css'
 
@@ -14,39 +14,42 @@ import Staffs from './components/Staffs.vue'
 
 const routes = [
     { path: '/store/login', name: 'login', component: Login },
-    { path: '/store/dashboard', name: 'dashboard', component: Dashboard },
-    { path: '/store/inventory', name: 'inventory', component: Inventory },
-    { path: '/store/orders&rentals', name: 'orders&rentals', component: OrdersRentals },
-    { path: '/store/customers', name: 'customers', component: Customers },
-    { path: '/store/reports', name: 'reports', component: Reports },
-    { path: '/store/staffs', name: 'staff', component: Staffs }
+    { path: '/store/dashboard', name: 'dashboard', component: Dashboard, meta: { requiresAuth: true }},
+    { path: '/store/inventory', name: 'inventory', component: Inventory, meta: { requiresAuth: true }},
+    { path: '/store/orders&rentals', name: 'orders&rentals', component: OrdersRentals, meta: { requiresAuth: true }},
+    { path: '/store/customers', name: 'customers', component: Customers, meta: { requiresAuth: true }},
+    { path: '/store/reports', name: 'reports', component: Reports, meta: { requiresAuth: true }},
+    { path: '/store/staffs', name: 'staff', component: Staffs, meta: { requiresAuth: true }},
+    { path: '/:pathMatch(.*)*', redirect: '/store/login' }
 ]
 
-const router = createRouter({
-    history: createWebHistory(), routes
+const router = createRouter({ history: createWebHistory(), routes })
+const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000'
+
+router.beforeEach(async (to) => {
+    if (!to.meta.requiresAuth) {
+        return true
+    }
+
+    try {
+        const res = await fetch(`${API_URL}/store/me`, {
+            method: 'GET',
+            credentials: 'include'
+        })
+
+        // Not logged in - block navigation and redirect to login
+        if (!res.ok) {
+            return { name: 'login' }
+        }
+
+        // Logged in - allow navigation
+        return true
+    } catch (err) {
+        // Backend unreachable - block access
+        return { name: 'login' }
+    }
 })
 
-// Additional components for web interactive pages
-// export function toggleSection(section) {
-//     console.log('Toggled')
-//     switch (section) {
-//         case 'loginSection':
-//             loginIsVisible.value = false
-//             forgotIsVisible.value = true
-//             break
-//         case 'forgotSection':
-//             promptIsVisible.value = false
-//             forgotIsVisible.value = false
-//             loginIsVisible.value = true
-//             break
-//         case 'promptSection':
-//             forgotIsVisible.value = false
-//             promptIsVisible.value = true
-//             break
-//         default:
-//             console.log('Section not found!')
-//     }
-// }
 
 export function toggleSection(section) {
     const loginSection = document.querySelector('.login-wrapper')
@@ -89,6 +92,62 @@ export function toggleSection(section) {
     }
 }
 
+export const getRequest = async (address) => {
+    const data = ref(null)
+    const error = ref(null)
+    const loading = ref(true)
+
+    try {
+        const response = await fetch(
+            address, 
+            { 
+                method: 'GET', 
+                credentials: 'include'
+            })
+        const result = await response.json().catch(() => null)
+        
+        if (!response.ok) {
+            throw new Error(result?.error || result?.msg || `HTTP error: ${response.status}`)
+        }
+        data.value = result
+    } catch (err) {
+        error.value = err.message
+    } finally {
+        loading.value = false;
+    }
+
+    return { data, error, loading }
+}
+
+export const postRequest = async (address, payload) => {
+    const data = ref(null)
+    const error = ref(null)
+    const loading = ref(true)
+
+    try {
+        const response = await fetch(
+            address, 
+            { 
+                method: 'POST', 
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(payload),
+                credentials: 'include'
+            })
+        const result = await response.json().catch(() => null)
+        
+        if (!response.ok) {
+            throw new Error(result?.error || result?.msg || `HTTP error: ${response.status}`)
+        }
+        data.value = result
+    } catch (err) {
+        error.value = err.message
+    } finally {
+        loading.value = false;
+    }
+    return { data, error, loading }
+}
 
 // Create and initialize app
 const app = createApp(App)

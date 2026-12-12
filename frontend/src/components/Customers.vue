@@ -1,6 +1,19 @@
 <script setup>
     import placeholderSvg from '../assets/placeholder.svg'
-    import { toggleSection } from '../main';
+    import { useRouter } from 'vue-router'
+    import { toggleSection } from '../main'
+
+    const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000'
+    const address = `${API_URL}/api/login`
+    const router = useRouter()
+
+    const handleLogout = async () => {
+        await fetch(`${API_URL}/store/logout`, {
+            method: 'POST',
+            credentials: 'include'
+        })
+        router.push('/store/login')
+    }
 </script>
 
 <template>
@@ -38,7 +51,7 @@
                     </li>
                     <li>
                         <img :src="placeholderSvg" alt="dashboard icon">
-                        <a class="router-link" href="#">Sign out</a>                        
+                        <a class="router-link" @click.prevent="handleLogout" href="#">Sign out</a>                        
                     </li>
                 </ul>
             </nav>

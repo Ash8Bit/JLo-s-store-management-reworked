@@ -29,51 +29,59 @@ def get_db_connection():
         raise RuntimeError("DATABASE_URL is not set!")
     return psycopg2.connect(database_url)
 
-@app.route('/api/login', methods=['POST'])
+@app.route('/api/login', methods=['GET', 'POST'])
 def login():
-    payload = request.get_json()
-    username = payload.get('username')
-    password = payload.get('password')
-    remember_me = payload.get('rememberMe', False)
+    if request.method == 'POST':    
+        payload = request.get_json()
+        username = payload.get('username')
+        password = payload.get('password')
 
-    if not username or not password:
-        return jsonify({"error": "Email/username and password are required."}), 400
-    
-    conn = None
-    user = []
-    try:
-        conn = get_db_connection()
-        cur = conn.cursor(cursor_factory=RealDictCursor)
+        if not username or not password:
+            return jsonify({"error": "Email/username and password are required."}), 400
+        
+        conn = None
+        user = []
+        try:
+            conn = get_db_connection()
+            cur = conn.cursor(cursor_factory=RealDictCursor)
 
-        cur.execute("SELECT username, role, password_hash FROM staffs WHERE LOWER(username) = LOWER(%s)", (username,))
-        user = cur.fetchone()
+            cur.execute("SELECT username, role, password_hash FROM staffs WHERE LOWER(username) = LOWER(%s)", (username,))
+            user = cur.fetchone()
 
-        cur.close()
+            cur.close()
 
-    except psycopg2.Error as e:
-        print(f"Database error [{e.pgcode}]: {e.pgerror}")
-        return jsonify({'error': 'Database error'}), 500
-    
-    finally:
-        if conn:
-            conn.close()
+        except psycopg2.Error as e:
+            print(f"Database error [{e.pgcode}]: {e.pgerror}")
+            return jsonify({'error': 'Database error'}), 500
+        
+        finally:
+            if conn:
+                conn.close()
 
-    if not user or not check_password_hash(user['password_hash'], password):
-        return jsonify({'error': 'Invalid username or password.'}), 401
-    
-    session.clear()
-    session.permanent = remember_me
-    session["user_name"] = user["username"]
-    session["user_role"] = user["role"]
+        if not user or not check_password_hash(user['password_hash'], password):
+            return jsonify({'error': 'Invalid username or password.'}), 401
+        
+        print('successful login')
+
+        session.clear()
+        session['user_name'] = user['username']
+        session['user_role'] = user['role']
+        
+    else:
+        print('connected')
+        
+    return jsonify({
+        'message': 'connection successfully established.'
+    })
+        
+@app.route('/api/dashboard', methods=['GET'])
+def dashboard():
 
     return jsonify({
-        'message': 'transmission successful',
-        'user': {
-            'name': user['username'], 
-            'role': user['role']
-        }
-    }), 200
-
+        'message': 'connection successfully established.',
+        'userName': session['user_name'],
+        'userRole': session['user_role']
+    })
 
 
 @app.route('/store/me', methods=['GET'])

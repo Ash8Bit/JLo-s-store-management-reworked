@@ -1,6 +1,33 @@
 <script setup>
     import placeholderSvg from '../assets/placeholder.svg'
-    import { toggleSection } from '../main';
+    import { onMounted, ref } from 'vue'
+    import { useRouter } from 'vue-router'
+    import { toggleSection, getRequest } from '../main'
+
+    const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000'
+    const address = `${API_URL}/api/dashboard`
+    const router = useRouter()
+
+    const username = ref('')
+    const role = ref('')
+
+    onMounted(async () => {
+        const { data, error, loading } = await getRequest(address)        
+        if (data.value && !error.value) {
+            username.value = data.value.userName
+            role.value = data.value.userRole
+        } else {
+            errorMessage.value = error.value
+        }
+    })
+
+    const handleLogout = async () => {
+        await fetch(`${API_URL}/store/logout`, {
+            method: 'POST',
+            credentials: 'include'
+        })
+        router.push('/store/login')
+    }
 </script>
 
 <template>
@@ -38,7 +65,7 @@
                     </li>
                     <li>
                         <img :src="placeholderSvg" alt="dashboard icon">
-                        <a class="router-link" href="#">Sign out</a>                        
+                        <a class="router-link" @click.prevent="handleLogout" href="#">Sign out</a>                        
                     </li>
                 </ul>
             </nav>
@@ -47,7 +74,7 @@
             <header>
                 <div>
                     <h2>Store Overview</h2>
-                    <p>Signed in as: user <span class="admin">admin</span></p>
+                    <p>Signed in as: {{ username }} <span :class="role.toLocaleLowerCase()">{{ role }}</span></p>
                 </div>
                 <div class="header-settings">
                     <img :src="placeholderSvg" alt="notifications">
