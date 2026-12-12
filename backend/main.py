@@ -467,8 +467,6 @@ def reports():
         cur.execute("SELECT COUNT(*) AS result FROM staff_notice")
         notices = cur.fetchone()['result']
 
-        print(alerts)
-
         return jsonify({
             'message': 'connection successfully established.',
             'userName': session['user_name'],
@@ -479,12 +477,75 @@ def reports():
             'alerts': alerts or None,
             'notices': notices
         })
-    
     except psycopg2.Error as e:
         print(f"Database error [{e.pgcode}]: {e.pgerror}")
         return jsonify({'error': 'Database error'}), 500
 
     finally:
+        if conn:
+            conn.close()
+
+@app.route('/api/staffs', methods=['POST', 'GET'])
+def staffs():
+    conn = None
+    metrics = {}
+    notices = 0
+    staffs = []
+    payload = request.get_json(silent=True) or {}
+
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor(cursor_factory=RealDictCursor)
+
+        if request.method == 'GET':
+            cur.execute("SELECT COUNT(*) AS result FROM staffs WHERE status = 'ACTIVE'")
+            metrics.setdefault('active', cur.fetchone()['result'])
+
+            cur.execute("SELECT COUNT(*) AS result FROM staffs WHERE status = 'INACTIVE'")
+            metrics.setdefault('inactive', cur.fetchone()['result'])
+
+            cur.execute("SELECT COUNT(*) AS result FROM staffs")
+            metrics.setdefault('staffs', cur.fetchone()['result'])
+            
+            cur.execute("SELECT id, name, contacts, status FROM staffs")
+            staffs = cur.fetchall()
+
+            cur.execute("SELECT COUNT(*) AS result FROM staff_notice")
+            notices = cur.fetchone()['result']
+            return jsonify({
+                'message': 'connection successfully established.',
+                'userName': session['user_name'],
+                'userRole': session['user_role'],
+                'metrics': metrics,
+                'staffs': staffs or None,
+                'notices': notices
+            })
+
+        else:
+            if 'option' in payload:
+                filter_option = payload.get('option', 'all')
+                print(filter_option)
+
+                if filter_option != 'all':
+                    cur.execute("SELECT id, name, contacts, status FROM staffs WHERE status = %s", (filter_option.upper(),))
+                else:
+                    cur.execute("SELECT id, name, contacts, status FROM staffs")
+
+                staffs = cur.fetchall()                
+                print(len(staffs))
+                return jsonify({
+                    'message': 'Staffs sorted succesfully.',
+                    'staffs': staffs or None
+                }), 200
+    except psycopg2.Error as e:
+        if conn:
+            conn.rollback()
+        print(f"Database error [{e.pgcode}]: {e.pgerror}")
+        return jsonify({'error': 'Database error'}), 500
+
+    finally:
+        if cur:
+            cur.close()
         if conn:
             conn.close()
 

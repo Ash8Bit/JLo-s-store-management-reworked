@@ -9,15 +9,34 @@
     const router = useRouter()
     const errorMessage = ref(null)
 
+    const staffOption = ref('all')
     const username = ref('')
     const role = ref('')
     const notices = ref(0)
+    const metrics = ref(null)
     const staffs = ref(null)
+
+    const payload = ref(null)
+
+    async function filterOption() {
+        payload.value = { option: staffOption.value }
+        const { data, error } = await postRequest(address, toRaw(payload.value))
+
+        if (data.value && !error.value) {
+            staffs.value = data.value.staffs
+        } else {
+            errorMessage.value = error.value
+        }
+    }
 
     onMounted(async () => {
         const { data, error } = await getRequest(address)        
         if (data.value && !error.value) {
-            
+            username.value = data.value.userName
+            role.value = data.value.userRole
+            metrics.value = data.value.metrics
+            notices.value = data.value.notices
+            staffs.value = data.value.staffs
         } else {
             errorMessage.value = error.value
         }
@@ -76,12 +95,13 @@
             <header>
                 <div>
                     <h2>Staff Profiles</h2>
-                    <p>Signed in as: user <span class="admin">admin</span></p>
+                    <p>Signed in as: {{ username }} <span :class="role.toLocaleLowerCase()">{{ role }}</span></p>
                 </div>
                 <div class="header-settings">
                     <img :src="placeholderSvg" alt="notifications">
                     <div class="notification-count">
-                        <p>99+</p>
+                        <p v-if="notices < 100">{{ notices }}</p>
+                        <p v-else>99+</p>
                     </div>
                     <button id="drop-down-button" v-on:click="toggleSection('menu')">
                         <img :src="placeholderSvg" alt="drop-down">
@@ -94,21 +114,21 @@
                     <div class="metric-wrapper">
                         <div class="rounded metric-container">
                             <div>
-                                <h4>value</h4>
+                                <h4>{{ metrics?.active }}</h4>
                                 <p>ACTIVE STAFFS</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
-                                <h4>value</h4>
+                                <h4>{{ metrics?.inactive }}</h4>
                                 <p>INACTIVE STAFFS</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
-                                <h4>value</h4>
+                                <h4>{{ metrics?.staffs }}</h4>
                                 <p>TOTAL STAFFS</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
@@ -119,7 +139,7 @@
                         <div class="table-container">
                             <div>
                                 <h3>Users List</h3>
-                                <select>
+                                <select v-model="staffOption" v-on:change="filterOption()">
                                     <option value="" disabled selected>Filter</option>
                                     <option value="all">All</option>
                                     <option value="active">Active</option>
@@ -137,11 +157,11 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td>data</td>
-                                        <td>data</td>
-                                        <td>data</td>
-                                        <td>data</td>
+                                    <tr v-for="staff in staffs">
+                                        <td>{{ staff.id }}</td>
+                                        <td>{{ staff.name }}</td>
+                                        <td>{{ staff.contacts }}</td>
+                                        <td>{{ staff.status }}</td>
                                         <!-- <td class="action-buttons">
                                             <div>
                                                 <button class="rounded" id="update-button"><img :src="placeholderSvg" alt="actions"></button>
