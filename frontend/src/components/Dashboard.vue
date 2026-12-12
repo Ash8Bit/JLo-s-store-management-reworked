@@ -10,12 +10,20 @@
 
     const username = ref('')
     const role = ref('')
+    const metrics = ref(null)
+    const sales = ref(null)
+    const activities = ref(null)
+    const notices = ref(0)
 
     onMounted(async () => {
         const { data, error, loading } = await getRequest(address)        
         if (data.value && !error.value) {
             username.value = data.value.userName
             role.value = data.value.userRole
+            metrics.value = data.value.metrics
+            sales.value = data.value.sales
+            activities.value = data.value.activities
+            notices.value = data.value.notices
         } else {
             errorMessage.value = error.value
         }
@@ -59,7 +67,7 @@
                         <img :src="placeholderSvg" alt="dashboard icon">
                         <RouterLink class="router-link" to="reports">Reports</RouterLink>
                     </li>
-                    <li>
+                    <li v-if="role === 'ADMIN' || role === 'MANAGER'">
                         <img :src="placeholderSvg" alt="dashboard icon">
                         <RouterLink class="router-link" to="staffs">Staffs</RouterLink>
                     </li>
@@ -79,7 +87,8 @@
                 <div class="header-settings">
                     <img :src="placeholderSvg" alt="notifications">
                     <div class="notification-count">
-                        <p>99+</p>
+                        <p v-if="notices < 100">{{ notices }}</p>
+                        <p v-else>99+</p>
                     </div>
                     <button id="drop-down-button" v-on:click="toggleSection('menu')">
                         <img :src="placeholderSvg" alt="drop-down">
@@ -92,21 +101,21 @@
                     <div class="metric-wrapper">
                         <div class="rounded metric-container">
                             <div>
-                                <h4>value</h4>
+                                <h4>{{ metrics?.stocks }}</h4>
                                 <p>TOTAL STOCKS</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
-                                <h4>value</h4>
+                                <h4>{{ metrics?.orders }}</h4>
                                 <p>TOTAL ORDERS</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
-                                <h4>value</h4>
+                                <h4>{{ metrics?.customers }}</h4>
                                 <p>CUSTOMERS</p>
                             </div>
                             <img :src="placeholderSvg" alt="metric">
@@ -116,7 +125,7 @@
                     <div class="sales-history-wrapper">
                         <div class="sales-history-container">
                             <h3>Sales History</h3>
-                            <div class="column graph">
+                            <div class="column graph" v-if="sales">
                                 <div class="line-value-container">
                                     <p>1000000</p>
                                     <p>800000</p>
@@ -126,28 +135,13 @@
                                     <p>0</p>
                                 </div>
                                 <div class="frame">
-                                    <div class="column-item">
-                                        <div class="bar" style="height: 50%;"></div>
-                                        <p>2022</p>
-                                    </div>
-                                    <div class="column-item">
-                                        <div class="bar" style="height: 50%;"></div>
-                                        <p>2023</p>
-                                    </div>
-                                    <div class="column-item">
-                                        <div class="bar" style="height: 50%;"></div>
-                                        <p>2024</p>
-                                    </div>
-                                    <div class="column-item">
-                                        <div class="bar" style="height: 50%;"></div>
-                                        <p>2025</p>
-                                    </div>
-                                    <div class="column-item">
-                                        <div class="bar" style="height: 50%;"></div>
-                                        <p>2026</p>
+                                    <div class="column-item" v-for="sale in sales">
+                                        <div class="bar" :style="{ width: `${sale?.total / 1000000 * 100}%` }"></div>
+                                        <p>{{ sale?.sale_year }}</p>
                                     </div>
                                 </div>
                             </div>
+                            <p v-else>No sales found in history.</p>
                         </div>
                     </div>
                 </div>
@@ -155,30 +149,15 @@
                 <div class="notice-wrapper">
                     <div class="notice-container">
                         <h3>Recent Activities</h3>
-                        <ul>
-                            <li>
-                                <div class="additional-symbol"><p>+</p></div>
+                        <ul v-if="activities">
+                            <li v-for="activity in activities">
                                 <div>
-                                    <h4>Something</h4>
-                                    <p>data</p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="update-symbol"><p>i</p></div>
-                                <div>
-                                    <h4>Something</h4>
-                                    <p>data</p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="warning-symbol"><p>-</p></div>
-                                <div>
-                                    <h4>Something</h4>
-                                    <p>data</p>
+                                    <h4>{{ activity.type }}</h4>
+                                    <p>{{ activity.message }}</p>
                                 </div>
                             </li>
                         </ul>
-                        <p>No activities were made.</p>
+                        <p v-else>No activities were made.</p>
                     </div>
                 </div>
             </div>

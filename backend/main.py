@@ -49,7 +49,6 @@ def login():
             user = cur.fetchone()
 
             cur.close()
-
         except psycopg2.Error as e:
             print(f"Database error [{e.pgcode}]: {e.pgerror}")
             return jsonify({'error': 'Database error'}), 500
@@ -61,8 +60,6 @@ def login():
         if not user or not check_password_hash(user['password_hash'], password):
             return jsonify({'error': 'Invalid username or password.'}), 401
         
-        print('successful login')
-
         session.clear()
         session['user_name'] = user['username']
         session['user_role'] = user['role']
@@ -76,11 +73,55 @@ def login():
         
 @app.route('/api/dashboard', methods=['GET'])
 def dashboard():
+    conn = None
+    metrics = {}
+    sales = []
+    activities = []
+    notices = 0
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor(cursor_factory=RealDictCursor)
+
+        cur.execute("SELECT COUNT(*) AS result FROM inventory")
+        metrics.setdefault('stocks', cur.fetchone()['result'])
+
+        cur.execute("SELECT COUNT(*) AS result FROM orders")
+        metrics.setdefault('orders', cur.fetchone()['result'])
+
+        cur.execute("SELECT COUNT(*) AS result FROM customers")
+        metrics.setdefault('customers', cur.fetchone()['result'])
+
+        cur.execute("""
+            SELECT EXTRACT(YEAR FROM ol.date_created)::int AS sale_year, 
+            SUM(ol.line_total) AS total FROM order_line AS ol
+            JOIN orders AS os ON os.id = ol.order_id WHERE os.status = 'COMPLETED' 
+            GROUP BY sale_year
+        """)
+        sales = cur.fetchall()
+
+        cur.execute("SELECT type, message FROM activity_log")
+        activities = cur.fetchall()
+
+        cur.execute("SELECT COUNT(*) AS result FROM staff_notice")
+        notices = cur.fetchone()['result']
+
+        cur.close()
+    except psycopg2.Error as e:
+        print(f"Database error [{e.pgcode}]: {e.pgerror}")
+        return jsonify({'error': 'Database error'}), 500
+    
+    finally:
+        if conn:
+            conn.close()
 
     return jsonify({
         'message': 'connection successfully established.',
         'userName': session['user_name'],
-        'userRole': session['user_role']
+        'userRole': session['user_role'],
+        'metrics': metrics,
+        'sales': sales,
+        'activities': activities,
+        'notices': notices
     })
 
 
