@@ -1,17 +1,18 @@
 <script setup>
     import placeholderSvg from '../assets/placeholder.svg'
-    import { onMounted, ref } from 'vue'
+    import { onMounted, reactive, toRaw, ref } from 'vue'
     import { useRouter } from 'vue-router'
-    import { toggleSection, getRequest } from '../main'
+    import { toggleSection, getRequest, postRequest, putRequest, deleteRequest } from '../main'
 
     const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000'
-    const address = `${API_URL}/api/inventory`
+    const address = `${API_URL}/api/staffs`
     const router = useRouter()
     const errorMessage = ref(null)
 
     const username = ref('')
     const role = ref('')
     const notices = ref(0)
+    const staffs = ref(null)
 
     onMounted(async () => {
         const { data, error } = await getRequest(address)        
@@ -125,14 +126,14 @@
                                     <option value="inactive">Inactive</option>
                                 </select>
                             </div>
-                            <table>
+                            <table v-if="staffs">
                                 <thead>
                                     <tr>
                                         <td>User id</td>
                                         <td>Name</td>
                                         <td>Contacts</td>
                                         <td>Status</td>
-                                        <td>Actions</td>
+                                        <!-- <td>Actions</td> -->
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -141,20 +142,21 @@
                                         <td>data</td>
                                         <td>data</td>
                                         <td>data</td>
-                                        <td class="action-buttons">
+                                        <!-- <td class="action-buttons">
                                             <div>
                                                 <button class="rounded" id="update-button"><img :src="placeholderSvg" alt="actions"></button>
                                                 <button class="rounded" id="delete-button"><img :src="placeholderSvg" alt="actions"></button>                                            
                                             </div>
-                                        </td>
+                                        </td> -->
                                     </tr>
                                 </tbody>
                             </table>
+                            <p v-else>No staffs found.</p>
                         </div>
                     </div>
                 </div>
 
-                <div class="form-wrapper">
+                <!-- <div class="form-wrapper">
                     <div class="form-container">
                         <h3>Add New Users to Management</h3>
                         <form>
@@ -181,22 +183,6 @@
                             </div>
                             <button class="rounded" type="submit">Confirm</button>
                         </form>
-                        <div class="alert">
-                            <div class="additional-symbol"><p>+</p></div>
-                            <p>New user created</p>
-                        </div>
-                        <div class="alert">
-                            <div class="update-symbol"><p>i</p></div>
-                            <p>User details updated</p>
-                        </div>
-                        <div class="alert">
-                            <div class="warning-symbol"><p>-</p></div>
-                            <p>User removed</p>
-                        </div>
-                        <div class="alert">
-                            <div class="attention-symbol"><p>!</p></div>
-                            <p>Invalid operation</p>
-                        </div>
                     </div>
                 </div>
                 <div class="form-wrapper">
@@ -212,16 +198,8 @@
                                 <button class="rounded" type="button">Cancel</button>
                             </div>
                         </form>
-                        <div class="alert">
-                            <div class="additional-symbol"><p>+</p></div>
-                            <p>Message sent to all staffs</p>
-                        </div>
-                        <div class="alert">
-                            <div class="attention-symbol"><p>!</p></div>
-                            <p>Invalid operation</p>
-                        </div>
                     </div>
-                </div>
+                </div> -->
             </div>
         </section>
     </main>

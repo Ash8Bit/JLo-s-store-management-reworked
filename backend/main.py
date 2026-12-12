@@ -92,8 +92,8 @@ def dashboard():
         metrics.setdefault('customers', cur.fetchone()['result'])
 
         cur.execute("""
-            SELECT EXTRACT(YEAR FROM ol.date_created)::int AS sale_year, 
-            SUM(ol.line_total) AS total FROM order_line AS ol
+            SELECT EXTRACT(YEAR FROM ol.date_created)::INTEGER AS sale_year, 
+            (SUM(ol.line_total) / 100000 * 100)::INTEGER AS total FROM order_line AS ol
             JOIN orders AS os ON os.id = ol.order_id WHERE os.status = 'COMPLETED' 
             GROUP BY sale_year LIMIT 5
         """)
@@ -414,6 +414,77 @@ def customers():
     finally:
         if cur:
             cur.close()
+        if conn:
+            conn.close()
+
+@app.route('/api/reports', methods=['GET'])
+def reports():
+    conn = None
+    metrics = {}
+    category = []
+    type = []
+    notices = 0
+    alerts = []
+
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor(cursor_factory=RealDictCursor)
+
+        cur.execute("""
+            SELECT SUM(ol.line_total) AS result FROM order_line AS ol
+            JOIN orders AS os ON os.id = ol.order_id WHERE os.status = 'COMPLETED'
+        """)
+        metrics.setdefault('revenue', cur.fetchone()['result'])
+
+        cur.execute("""
+            SELECT SUM(ol.line_total) AS result FROM order_line AS ol
+            JOIN orders AS os ON os.id = ol.order_id WHERE os.status = 'PENDING'
+        """)
+        metrics.setdefault('recievables', cur.fetchone()['result'])
+
+        cur.execute("SELECT SUM(selling_price) AS result FROM inventory")
+        metrics.setdefault('stocks', cur.fetchone()['result'])
+
+        cur.execute("""
+            SELECT i.category, (SUM(ol.line_total) / 100000 * 100)::INTEGER AS result from order_line AS ol
+            JOIN inventory AS i ON i.id = ol.inventory_id
+            JOIN orders AS os ON os.id = ol.order_id
+            WHERE os.status = 'COMPLETED' GROUP BY i.category;
+        """)
+        category = cur.fetchall()
+
+        cur.execute("""
+            SELECT i.type, (SUM(ol.line_total) / 100000 * 100)::INTEGER AS result from order_line AS ol
+            JOIN inventory AS i ON i.id = ol.inventory_id
+            JOIN orders AS os ON os.id = ol.order_id
+            WHERE os.status = 'COMPLETED' GROUP BY i.type ORDER BY i.type DESC
+        """)
+        type = cur.fetchall()
+
+        cur.execute("SELECT title, message FROM staff_notice")
+        alerts = cur.fetchall()
+
+        cur.execute("SELECT COUNT(*) AS result FROM staff_notice")
+        notices = cur.fetchone()['result']
+
+        print(alerts)
+
+        return jsonify({
+            'message': 'connection successfully established.',
+            'userName': session['user_name'],
+            'userRole': session['user_role'],
+            'metrics': metrics,
+            'category': category,
+            'type': type,
+            'alerts': alerts or None,
+            'notices': notices
+        })
+    
+    except psycopg2.Error as e:
+        print(f"Database error [{e.pgcode}]: {e.pgerror}")
+        return jsonify({'error': 'Database error'}), 500
+
+    finally:
         if conn:
             conn.close()
 

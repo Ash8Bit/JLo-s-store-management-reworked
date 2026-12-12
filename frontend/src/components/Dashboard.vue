@@ -137,7 +137,7 @@
                                 </div>
                                 <div class="frame">
                                     <div class="column-item" v-for="sale in sales">
-                                        <div class="bar" :style="{ height: `${Number(sale?.total / 1000000 * 100)}%` }"></div>
+                                        <div class="bar" :style="{ height: `${sale?.total}%` }"></div>
                                         <p>{{ sale?.sale_year }}</p>
                                     </div>
                                 </div>
