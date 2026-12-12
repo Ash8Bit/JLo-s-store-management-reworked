@@ -426,6 +426,7 @@ button {
 }
 
 .table-container {
+    overflow: scroll;
     div {
         display: flex;
         justify-content: space-between;
@@ -463,7 +464,7 @@ button {
         }
 
         div * {
-            width: 50%;
+            width: 100%;
         }
     }
 }

@@ -7,23 +7,24 @@
     const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000'
     const address = `${API_URL}/api/dashboard`
     const router = useRouter()
+    const errorMessage = ref(null)
 
     const username = ref('')
     const role = ref('')
+    const notices = ref(0)
     const metrics = ref(null)
     const sales = ref(null)
     const activities = ref(null)
-    const notices = ref(0)
 
     onMounted(async () => {
-        const { data, error, loading } = await getRequest(address)        
+        const { data, error } = await getRequest(address)        
         if (data.value && !error.value) {
             username.value = data.value.userName
             role.value = data.value.userRole
             metrics.value = data.value.metrics
+            notices.value = data.value.notices
             sales.value = data.value.sales
             activities.value = data.value.activities
-            notices.value = data.value.notices
         } else {
             errorMessage.value = error.value
         }
@@ -136,7 +137,7 @@
                                 </div>
                                 <div class="frame">
                                     <div class="column-item" v-for="sale in sales">
-                                        <div class="bar" :style="{ width: `${sale?.total / 1000000 * 100}%` }"></div>
+                                        <div class="bar" :style="{ height: `${Number(sale?.total / 1000000 * 100)}%` }"></div>
                                         <p>{{ sale?.sale_year }}</p>
                                     </div>
                                 </div>

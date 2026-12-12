@@ -1,11 +1,26 @@
 <script setup>
     import placeholderSvg from '../assets/placeholder.svg'
+    import { onMounted, ref } from 'vue'
     import { useRouter } from 'vue-router'
-    import { toggleSection } from '../main'
+    import { toggleSection, getRequest } from '../main'
 
     const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000'
-    const address = `${API_URL}/api/login`
+    const address = `${API_URL}/api/inventory`
     const router = useRouter()
+    const errorMessage = ref(null)
+
+    const username = ref('')
+    const role = ref('')
+    const notices = ref(0)
+
+    onMounted(async () => {
+        const { data, error } = await getRequest(address)        
+        if (data.value && !error.value) {
+            
+        } else {
+            errorMessage.value = error.value
+        }
+    })
 
     const handleLogout = async () => {
         await fetch(`${API_URL}/store/logout`, {

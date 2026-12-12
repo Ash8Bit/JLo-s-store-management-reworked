@@ -95,7 +95,7 @@ def dashboard():
             SELECT EXTRACT(YEAR FROM ol.date_created)::int AS sale_year, 
             SUM(ol.line_total) AS total FROM order_line AS ol
             JOIN orders AS os ON os.id = ol.order_id WHERE os.status = 'COMPLETED' 
-            GROUP BY sale_year
+            GROUP BY sale_year LIMIT 5
         """)
         sales = cur.fetchall()
 
@@ -124,6 +124,133 @@ def dashboard():
         'notices': notices
     })
 
+@app.route('/api/inventory', methods=['POST', 'GET', 'PUT', 'DELETE'])
+def inventory():
+    conn = None
+    metrics = {}
+    items = []
+    notices = 0
+    payload = request.get_json(silent=True) or {}
+
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor(cursor_factory=RealDictCursor)
+
+        if request.method == 'GET':        
+            cur.execute("SELECT COUNT(*) AS result FROM inventory WHERE status = 'INSTOCK'")
+            metrics.setdefault('instock', cur.fetchone()['result'])
+    
+            cur.execute("SELECT COUNT(*) AS result FROM inventory WHERE status = 'OUTSTOCK'")
+            metrics.setdefault('outstock', cur.fetchone()['result'])
+    
+            cur.execute("SELECT COUNT(*) AS result FROM inventory WHERE status = 'LOWSTOCK'")
+            metrics.setdefault('lowstock', cur.fetchone()['result'])
+    
+            cur.execute("SELECT COUNT(*) AS result FROM inventory")
+            metrics.setdefault('all', cur.fetchone()['result'])
+    
+            cur.execute("SELECT * FROM inventory")
+            items = cur.fetchall()
+    
+            cur.execute("SELECT COUNT(*) AS result FROM staff_notice")
+            notices = cur.fetchone()['result']
+    
+            return jsonify({
+                'message': 'connection successfully established.',
+                'userName': session['user_name'],
+                'userRole': session['user_role'],
+                'metrics': metrics,
+                'list': items,
+                'notices': notices
+            }), 200
+
+        elif request.method == 'POST':
+            if 'option' in payload:
+                filter_option = payload.get('option', 'all')
+                if filter_option != 'all':
+                    cur.execute("""SELECT id, name, quantity_in_hand, status FROM inventory 
+                        WHERE status = %s
+                    """, (filter_option.upper(),))
+                else:
+                    cur.execute("SELECT id, name, quantity_in_hand, status FROM inventory")
+    
+                items = cur.fetchall()
+                return jsonify({'list': items}), 200
+
+            new_items = payload.get('items')
+            for item in new_items:
+                quantity = item['quantity']
+                threshold = item['stock_threshold']
+                status = 'OUTSTOCK' if  quantity == 0 else ('LOWSTOCK' if quantity <= threshold else 'INSTOCK')
+
+                cur.execute("""
+                    INSERT INTO inventory (name, category, type, quantity_in_hand, rental_price, selling_price, item_threshold, status) 
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                """, (
+                    item['item_name'],
+                    item['category'],
+                    item['type'],
+                    quantity,
+                    item['rental_price'],
+                    item['selling_price'],
+                    threshold,
+                    status
+                ))
+            conn.commit()
+            return jsonify({
+                'message': 'Items added succesfully.'
+            }), 200
+
+        elif request.method == 'PUT':
+            item = payload.get('items')
+            item_id = item['id']
+            quantity = item['quantity']
+            threshold = item['stock_threshold']
+            status = 'OUTSTOCK' if  quantity == 0 else ('LOWSTOCK' if quantity <= threshold else 'INSTOCK')
+
+            if not item_id:
+                return jsonify({'error': 'Item ID is required'}), 400
+            
+            cur.execute("""
+                UPDATE inventory 
+                SET name = %s, category = %s, type = %s, quantity_in_hand = %s, rental_price = %s, selling_price = %s, item_threshold = %s, status = %s
+                WHERE id = %s
+            """, (
+                item['item_name'],
+                item['category'],
+                item['type'],
+                quantity,
+                item['rental_price'],
+                item['selling_price'],
+                threshold,
+                status,
+                item_id
+            ))
+
+            conn.commit()
+            return jsonify({'message': 'Item updated successfully'}), 200
+        else:
+            item_id = payload.get('item_id')
+            if not item_id:
+                return jsonify({'error': 'Item ID is required'}), 400
+
+            cur.execute("DELETE FROM inventory WHERE id = %s", (item_id,))
+            conn.commit()
+            return jsonify({
+                'message': 'Item deleted successfully.',
+            }), 200
+
+    except psycopg2.Error as e:
+        if conn:
+            conn.rollback()
+        print(f"Database error [{e.pgcode}]: {e.pgerror}")
+        return jsonify({'error': 'Database error'}), 500
+    
+    finally:
+        if cur:
+            cur.close()
+        if conn:
+            conn.close()
 
 @app.route('/store/me', methods=['GET'])
 def store_me():

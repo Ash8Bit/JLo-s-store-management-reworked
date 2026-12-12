@@ -149,6 +149,66 @@ export const postRequest = async (address, payload) => {
     return { data, error, loading }
 }
 
+export const putRequest = async (address, payload) => {
+    const data = ref(null)
+    const error = ref(null)
+    const loading = ref(true)
+
+    try {
+        const response = await fetch(
+            address, 
+            { 
+                method: 'PUT', 
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(payload),
+                credentials: 'include'
+            })
+        const result = await response.json().catch(() => null)
+        
+        if (!response.ok) {
+            throw new Error(result?.error || result?.msg || `HTTP error: ${response.status}`)
+        }
+        data.value = result
+    } catch (err) {
+        error.value = err.message
+    } finally {
+        loading.value = false;
+    }
+    return { data, error, loading }
+}
+
+export const deleteRequest = async (address, payload) => {
+    const data = ref(null)
+    const error = ref(null)
+    const loading = ref(true)
+
+    try {
+        const response = await fetch(
+            address, 
+            { 
+                method: 'DELETE', 
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(payload),
+                credentials: 'include'
+            })
+        const result = await response.json().catch(() => null)
+        
+        if (!response.ok) {
+            throw new Error(result?.error || result?.msg || `HTTP error: ${response.status}`)
+        }
+        data.value = result
+    } catch (err) {
+        error.value = err.message
+    } finally {
+        loading.value = false;
+    }
+    return { data, error, loading }
+}
+
 // Create and initialize app
 const app = createApp(App)
 app.use(router)
