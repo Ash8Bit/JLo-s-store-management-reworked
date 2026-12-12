@@ -556,16 +556,23 @@ button {
         font-size: 12px;
     }
 
-    .login-container {
+    .login-container, .forgot-password-container {
         padding: 1.75rem 1.5rem;
         width: 20rem;
-        height: 35rem;
 
         img {
             margin-top: 1rem;
             width: 80px;
             height: 80px;
         }
+    }
+
+    .login-container {
+        height: 35rem;
+    }
+
+    .forgot-password-container {
+        height: 24rem;
     }
 
     #drop-down-button {

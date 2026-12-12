@@ -155,7 +155,7 @@
                                     <option value="due">Due</option>
                                 </select>
                             </div>
-                            <table>
+                            <table v-if="orders">
                                 <thead>
                                     <tr>
                                         <td>Order id</td>
@@ -165,7 +165,7 @@
                                         <!-- <td>Actions</td> -->
                                     </tr>
                                 </thead>
-                                <tbody v-if="orders">
+                                <tbody>
                                     <tr v-for="order in orders">
                                         <td>{{ order.order_id }}</td>
                                         <td>{{ order.inventory_id }}</td>
@@ -182,8 +182,8 @@
                                         </td> -->
                                     </tr>
                                 </tbody>
-                                <p v-else>No orders found in transaction.</p>
                             </table>
+                            <p v-else>No orders found in transaction.</p>
                         </div>
                     </div>
                 </div>
