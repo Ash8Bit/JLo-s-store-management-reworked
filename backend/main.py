@@ -19,7 +19,7 @@ app.config['SESSION_COOKIE_SECURE'] = False
 app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.config['SESSION_COOKIE_PARTITIONED'] = True
 
-CORS(app, supports_credentials=True, origins=['http://localhost:5173', 'http://127.0.0.1:5173'])
+CORS(app, supports_credentials=True, origins=['https://jlo-s-store-management-reworked-static.onrender.com', 'http://localhost:5173', 'http://127.0.0.1:5173'])
 
 def get_db_connection():
     database_url = os.getenv("DATABASE_URL")
