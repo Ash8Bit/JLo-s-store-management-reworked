@@ -10,12 +10,14 @@
     --color1: #000;
     --color2: #fff;
     --color3: #e9e9ed;
+    --color4: #ede3d8;
+    --color5: #555;
     font-family: Arial, Helvetica, sans-serif;
 }
 
 body {
     margin: 0;
-    background-color: var(--bg-color2);
+    background-color: var(--bg-color3);
 }
 
 main {
@@ -138,19 +140,14 @@ button {
 #delete-button {
     border: none;
     box-sizing: border-box;
+    background-color: var(--bg-color8);
+    box-shadow: 0 2px 4px var(--color1);
 
     img {
+        filter: invert(1);
         width: 16px;
         height: 16px;
     }
-}
-
-#update-button {
-    background-color: var(--bg-color5);
-}
-
-#delete-button {
-    background-color: var(--bg-color4);
 }
 
 #text-button {
@@ -217,12 +214,13 @@ button {
     width: 25rem;
     height: 100%;
     background-color: var(--bg-color1);
+    border: 2px solid var(--color4);
     box-sizing: border-box;
 
     ul {
         display: flex;
         flex-direction: column;
-        gap: 1rem;
+        gap: 2.5rem;
         margin-top: 2.5rem;
         padding: 0;
         box-sizing: border-box;
@@ -261,6 +259,7 @@ button {
     height: 12.5rem;
     overflow: scroll;
     box-sizing: border-box;
+    border: 2px solid var(--color4);
     background-color: var(--bg-color1);
 }
 
@@ -269,6 +268,7 @@ button {
     padding: 1rem;
     height: 76.5%;
     box-sizing: border-box;
+    border: 2px solid var(--color4);
     background-color: var(--bg-color1);
 }
 
@@ -277,6 +277,7 @@ button {
     padding: 1rem;
     width: 30rem;
     box-sizing: border-box;
+    border: 2px solid var(--color4);
     background-color: var(--bg-color1);
 }
 
@@ -295,8 +296,9 @@ button {
     margin: auto;
     padding: 1rem 2.5rem;
     width: 40rem;
-    box-sizing: border-box;
     background-color: var(--bg-color1); 
+    border: 2px solid var(--color3);
+    box-sizing: border-box;
 
     img, 
     h2, 
@@ -305,7 +307,12 @@ button {
         align-self: center;
     }   
 
+    h2 {
+        color: var(--bg-color8);
+    }
+
     p {
+        color: var(--color5);
         margin-top: 0;
     }
 
@@ -329,8 +336,15 @@ button {
         box-sizing: border-box;
     }
 
-    form button {
+    label input, button {
+        padding: 1rem;
+    }
+
+    form button:first-of-type {
+        color: var(--color2);
+        background-color: var(--bg-color8);
         margin-top: 0.75rem;
+        border: none;
     }
 
     #text-button {
@@ -339,7 +353,7 @@ button {
 }
 
 .login-container {
-    height: 40.5rem;
+    height: 46rem;
 }
 
 .forgot-password-container {
@@ -370,7 +384,7 @@ button {
 
 .metric-container {
     font-weight: bold;
-    color: var(--color1);
+    color: var(--color2);
     display: flex;
     justify-content: space-around;
     align-items: center;
@@ -379,7 +393,8 @@ button {
     width: 15rem;
     height: 100%;
     box-sizing: border-box;
-    background-color: var(--bg-color2);
+    background-color: var(--bg-color8);
+    box-shadow: 0 2px 4px var(--color1);
 
     div h4, p {
         margin: 0;
@@ -388,6 +403,7 @@ button {
     img {
         width: 3rem;
         height: 3rem;
+        filter: invert(1);
     }
 }
 
@@ -407,6 +423,9 @@ button {
 }
 
 .notice-container {
+    p {
+        color: var(--color5);
+    }
     ul {
         padding: 0;
     }
@@ -427,6 +446,7 @@ button {
 
 .table-container {
     overflow: scroll;
+
     div {
         display: flex;
         justify-content: space-between;
@@ -438,16 +458,22 @@ button {
             border-style: none;
         }
     }
+
     table {
         text-align: left;
         width: 100%;
         table-layout: fixed;
         border-collapse: collapse;
     }
+
     th, td {
-        border-top: 1px solid var(--color3);
+        border-top: 1px solid var(--color1);
         padding: 2ch;
         overflow-wrap: break-word;
+    }
+
+    td {
+        color: var(--color5);
     }
 }
 
@@ -475,6 +501,10 @@ button {
     width: 100%;
     height: 93.1%;
     box-sizing: border-box;
+
+    p {
+        color: var(--color5);
+    }
 
     .frame {
         top: 3.45rem;
@@ -526,7 +556,7 @@ button {
 
     .bar {
         width: 10rem;
-        background-color: var(--bg-color2);
+        background-color: var(--bg-color8);
     }
 }
 
@@ -547,7 +577,7 @@ button {
 
     .bar {
         height: 2.5rem;
-        background-color: var(--bg-color2);
+        background-color: var(--bg-color8);
     }
 }
 
@@ -559,6 +589,10 @@ button {
     .login-container, .forgot-password-container {
         padding: 1.75rem 1.5rem;
         width: 20rem;
+
+        form label input, button {
+            padding: 0.5rem;
+        }
 
         img {
             margin-top: 1rem;

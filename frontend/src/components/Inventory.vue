@@ -1,5 +1,17 @@
 <script setup>
     import placeholderSvg from '../assets/placeholder.svg'
+    import dashBoardSvg from '../assets/dashboard.svg'
+    import inventorySvg from '../assets/inventory-alt.svg'
+    import orderSvg from '../assets/order-history.svg'
+    import customerSvg from '../assets/user-bag.svg'
+    import reportSvg from '../assets/data-report.svg'
+    import staffSvg from '../assets/users-alt.svg'
+    import signoutSvg from '../assets/exit.svg'
+    import alerts from '../assets/bell-ring.svg'
+    import burger from '../assets/menu-burger.svg'
+    import trash from '../assets/trash.svg'
+    import edit from '../assets/edit.svg'
+
     import { onMounted, reactive, toRaw, ref } from 'vue'
     import { useRouter } from 'vue-router'
     import { toggleSection, getRequest, postRequest, putRequest, deleteRequest } from '../main'
@@ -16,7 +28,7 @@
     const items = ref(null)
 
     const initialForm = () => ({
-        id: '',
+        id: '0',
         item_name: '',
         category: '',
         type: '',
@@ -35,8 +47,10 @@
     const itemCount = ref(0)
 
     function addItemToList() {
+        console.log('adding')
         const isEmpty = Object.values(formData).some(value => value === null || value === undefined || String(value).trim() === '')
         if (!isEmpty) {
+            console.log('not empty')
             newItems.value.push({ ...formData })
             itemCount.value += 1
         }
@@ -82,6 +96,20 @@
         resetForm()
     }
 
+    const fetchItems = async () => {
+        console.log('processing')
+        const { data, error } = await getRequest(address)        
+        if (data.value && !error.value) {
+            username.value = data.value.userName
+            role.value = data.value.userRole
+            metrics.value = data.value.metrics
+            notices.value = data.value.notices
+            items.value = data.value.list
+        } else {
+            errorMessage.value = error.value
+        }
+    }
+
     const handleUpdateItem = async () => {
         payload.value = { items: formData }
         const { error } = await putRequest(address, toRaw(payload.value))
@@ -89,6 +117,7 @@
         if (error.value) {
             errorMessage.value = error.value
         }
+        await fetchItems()
     }
 
     const handleAddItem = async () => {
@@ -98,6 +127,7 @@
         if (error.value) {
             errorMessage.value = error.value
         }
+        await fetchItems()
     }
 
     const handleDeleteItem = async (id) => {
@@ -107,6 +137,7 @@
         if (error.value) {
             errorMessage.value = error.value
         }
+        await fetchItems()
     }
 
     onMounted(async () => {
@@ -141,31 +172,31 @@
             <nav>
                 <ul>
                     <li>
-                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <img :src="dashBoardSvg" alt="dashboard icon">
                         <RouterLink class="router-link" to="dashboard">Dashboard</RouterLink>
                     </li>
                     <li>
-                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <img :src="inventorySvg" alt="dashboard icon">
                         <b>Inventory</b>
                     </li>
                     <li>
-                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <img :src="orderSvg" alt="dashboard icon">
                         <RouterLink class="router-link" to="orders&rentals">Orders & rentals</RouterLink>
                     </li>
                     <li>
-                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <img :src="customerSvg" alt="dashboard icon">
                         <RouterLink class="router-link" to="customers">Customers</RouterLink>
                     </li>
                     <li>
-                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <img :src="reportSvg" alt="dashboard icon">
                         <RouterLink class="router-link" to="reports">Reports</RouterLink>
                     </li>
                     <li v-if="role === 'ADMIN' || role === 'MANAGER'">
-                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <img :src="staffSvg" alt="dashboard icon">
                         <RouterLink class="router-link" to="staffs">Staffs</RouterLink>
                     </li>
                     <li>
-                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <img :src="signoutSvg" alt="dashboard icon">
                         <a class="router-link" @click.prevent="handleLogout" href="#">Sign out</a>                        
                     </li>
                 </ul>
@@ -178,13 +209,13 @@
                     <p>Signed in as: {{ username }} <span :class="role.toLocaleLowerCase()">{{ role }}</span></p>
                 </div>
                 <div class="header-settings">
-                    <img :src="placeholderSvg" alt="notifications">
+                    <img :src="alerts" alt="notifications">
                     <div class="notification-count">
                         <p v-if="notices < 100">{{ notices }}</p>
                         <p v-else>99+</p>
                     </div>
                     <button id="drop-down-button" v-on:click="toggleSection('menu')">
-                        <img :src="placeholderSvg" alt="drop-down">
+                        <img :src="burger" alt="drop-down">
                     </button>
                 </div>
             </header>
@@ -197,28 +228,28 @@
                                 <h4>{{ metrics?.instock }}</h4>
                                 <p>IN STOCK</p>
                             </div>
-                            <img :src="placeholderSvg" alt="metric">
+                            <img :src="inventorySvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>{{ metrics?.outstock }}</h4>
                                 <p>OUT STOCK</p>
                             </div>
-                            <img :src="placeholderSvg" alt="metric">
+                            <img :src="inventorySvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>{{ metrics?.lowstock }}</h4>
                                 <p>LOW STOCK</p>
                             </div>
-                            <img :src="placeholderSvg" alt="metric">
+                            <img :src="inventorySvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>{{ metrics?.all }}</h4>
                                 <p>TOTAL STOCK</p>
                             </div>
-                            <img :src="placeholderSvg" alt="metric">
+                            <img :src="inventorySvg" alt="metric">
                         </div>
                     </div>
 
@@ -237,11 +268,11 @@
                             <table v-if="items">
                                 <thead>
                                     <tr>
-                                        <td>Item id</td>
-                                        <td>Item name</td>
-                                        <td>Available</td>
-                                        <td>Status</td>
-                                        <td>Actions</td>
+                                        <th>Item id</th>
+                                        <th>Item name</th>
+                                        <th>Available</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -252,8 +283,8 @@
                                         <td>{{ item.status }}</td>
                                         <td class="action-buttons">
                                             <div>
-                                                <button class="rounded" @click="updateItem(item)" id="update-button"><img :src="placeholderSvg" alt="actions"></button>
-                                                <button class="rounded" v-on:click="handleDeleteItem({ item_id: item.id })" id="delete-button"><img :src="placeholderSvg" alt="actions"></button>                                            
+                                                <button class="rounded" @click="updateItem(item)" id="update-button"><img :src="edit" alt="actions"></button>
+                                                <button class="rounded" v-on:click="handleDeleteItem({ item_id: item.id })" id="delete-button"><img :src="trash" alt="actions"></button>                                            
                                             </div>
                                         </td>
                                     </tr>

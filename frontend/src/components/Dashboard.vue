@@ -1,5 +1,15 @@
 <script setup>
     import placeholderSvg from '../assets/placeholder.svg'
+    import dashBoardSvg from '../assets/dashboard.svg'
+    import inventorySvg from '../assets/inventory-alt.svg'
+    import orderSvg from '../assets/order-history.svg'
+    import customerSvg from '../assets/user-bag.svg'
+    import reportSvg from '../assets/data-report.svg'
+    import staffSvg from '../assets/users-alt.svg'
+    import signoutSvg from '../assets/exit.svg'
+    import alerts from '../assets/bell-ring.svg'
+    import burger from '../assets/menu-burger.svg'
+
     import { onMounted, ref } from 'vue'
     import { useRouter } from 'vue-router'
     import { toggleSection, getRequest } from '../main'
@@ -49,31 +59,31 @@
             <nav>
                 <ul>
                     <li>
-                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <img :src="dashBoardSvg" alt="dashboard icon">
                         <b>Dashboard</b>
                     </li>
                     <li>
-                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <img :src="inventorySvg" alt="dashboard icon">
                         <RouterLink class="router-link" to="inventory">Inventory</RouterLink>
                     </li>
                     <li>
-                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <img :src="orderSvg" alt="dashboard icon">
                         <RouterLink class="router-link" to="orders&rentals">Orders & rentals</RouterLink>
                     </li>
                     <li>
-                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <img :src="customerSvg" alt="dashboard icon">
                         <RouterLink class="router-link" to="customers">Customers</RouterLink>
                     </li>
                     <li>
-                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <img :src="reportSvg" alt="dashboard icon">
                         <RouterLink class="router-link" to="reports">Reports</RouterLink>
                     </li>
                     <li v-if="role === 'ADMIN' || role === 'MANAGER'">
-                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <img :src="staffSvg" alt="dashboard icon">
                         <RouterLink class="router-link" to="staffs">Staffs</RouterLink>
                     </li>
                     <li>
-                        <img :src="placeholderSvg" alt="dashboard icon">
+                        <img :src="signoutSvg" alt="dashboard icon">
                         <a class="router-link" @click.prevent="handleLogout" href="#">Sign out</a>                        
                     </li>
                 </ul>
@@ -86,13 +96,13 @@
                     <p>Signed in as: {{ username }} <span :class="role.toLocaleLowerCase()">{{ role }}</span></p>
                 </div>
                 <div class="header-settings">
-                    <img :src="placeholderSvg" alt="notifications">
+                    <img :src="alerts" alt="notifications">
                     <div class="notification-count">
                         <p v-if="notices < 100">{{ notices }}</p>
                         <p v-else>99+</p>
                     </div>
                     <button id="drop-down-button" v-on:click="toggleSection('menu')">
-                        <img :src="placeholderSvg" alt="drop-down">
+                        <img :src="burger" alt="drop-down">
                     </button>
                 </div>
             </header>
@@ -105,21 +115,21 @@
                                 <h4>{{ metrics?.stocks }}</h4>
                                 <p>TOTAL STOCKS</p>
                             </div>
-                            <img :src="placeholderSvg" alt="metric">
+                            <img :src="inventorySvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>{{ metrics?.orders }}</h4>
                                 <p>TOTAL ORDERS</p>
                             </div>
-                            <img :src="placeholderSvg" alt="metric">
+                            <img :src="orderSvg" alt="metric">
                         </div>
                         <div class="rounded metric-container">
                             <div>
                                 <h4>{{ metrics?.customers }}</h4>
                                 <p>CUSTOMERS</p>
                             </div>
-                            <img :src="placeholderSvg" alt="metric">
+                            <img :src="customerSvg" alt="metric">
                         </div>
                     </div>
 

@@ -31,41 +31,37 @@ def get_db_connection():
 
 @app.route('/api/login', methods=['GET', 'POST'])
 def login():
-    if request.method == 'POST':    
-        payload = request.get_json()
-        username = payload.get('username')
-        password = payload.get('password')
+    payload = request.get_json()
+    username = payload.get('username')
+    password = payload.get('password')
 
-        if not username or not password:
-            return jsonify({"error": "Email/username and password are required."}), 400
-        
-        conn = None
-        user = []
-        try:
-            conn = get_db_connection()
-            cur = conn.cursor(cursor_factory=RealDictCursor)
+    if not username or not password:
+        return jsonify({"error": "Email/username and password are required."}), 400
+    
+    conn = None
+    user = []
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor(cursor_factory=RealDictCursor)
 
-            cur.execute("SELECT username, role, password_hash FROM staffs WHERE LOWER(username) = LOWER(%s)", (username,))
-            user = cur.fetchone()
+        cur.execute("SELECT username, role, password_hash FROM staffs WHERE LOWER(username) = LOWER(%s)", (username,))
+        user = cur.fetchone()
 
-            cur.close()
-        except psycopg2.Error as e:
-            print(f"Database error [{e.pgcode}]: {e.pgerror}")
-            return jsonify({'error': 'Database error'}), 500
-        
-        finally:
-            if conn:
-                conn.close()
+        cur.close()
+    except psycopg2.Error as e:
+        print(f"Database error [{e.pgcode}]: {e.pgerror}")
+        return jsonify({'error': 'Database error'}), 500
+    
+    finally:
+        if conn:
+            conn.close()
 
-        if not user or not check_password_hash(user['password_hash'], password):
-            return jsonify({'error': 'Invalid username or password.'}), 401
-        
-        session.clear()
-        session['user_name'] = user['username']
-        session['user_role'] = user['role']
-        
-    else:
-        print('connected')
+    if not user or not check_password_hash(user['password_hash'], password):
+        return jsonify({'error': 'Invalid username or password.'}), 401
+    
+    session.clear()
+    session['user_name'] = user['username']
+    session['user_role'] = user['role']
         
     return jsonify({
         'message': 'connection successfully established.'
@@ -78,6 +74,7 @@ def dashboard():
     sales = []
     activities = []
     notices = 0
+    
     try:
         conn = get_db_connection()
         cur = conn.cursor(cursor_factory=RealDictCursor)

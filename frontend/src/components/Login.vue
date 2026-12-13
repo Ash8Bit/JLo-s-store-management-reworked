@@ -1,7 +1,7 @@
 <script setup>
     import placeholderSvg from '../assets/placeholder.svg'
     import { useRouter } from 'vue-router'
-    import { ref, onMounted } from 'vue'
+    import { ref } from 'vue'
     import { toggleSection, getRequest, postRequest } from '../main'
 
     const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000'
@@ -11,20 +11,18 @@
     const errorMessage = ref(null)
     const username = ref('')
     const password = ref('')
-
-    onMounted(async () => {
-        const { data, error, loading } = await getRequest(address)        
-        if (error.value) {
-            errorMessage.value = error.value
-        }
-    })
-
+    const isLoading = ref(false)
+    
     const handleLogin = async () => {
         const payload ={
             username: username.value,
-            password: password.value,
+            password: password.value
         }
         const { data, error, loading } = await postRequest(address, payload)
+        if (loading && !error.value) {
+            isLoading.value = true
+        }  
+
         if (data.value && !error.value) {
             router.push('/store/dashboard')
         } else {
@@ -43,9 +41,10 @@
                 <form @submit.prevent="handleLogin">
                     <label for="userName">Username:<input v-model="username" type="text" required></label>
                     <label for="password">Password:<input v-model="password" type="password" required></label>
-                    <button class="rounded" type="submit">Sign in</button>
+                    <button class="rounded" type="submit" value="sign in">Sign in</button>
                     <button id="text-button" v-on:click="toggleSection('loginSection')" type="button">Forgot Password?</button>
                 </form>
+                <p v-if="isLoading">Signing in...</p>
                 <div class="alert" v-show="errorMessage">
                     <div class="attention-symbol"><p>!</p></div>
                     <p>{{ errorMessage }}</p>
