@@ -8,31 +8,18 @@ from psycopg2.extras import RealDictCursor
 from datetime import timedelta
 from werkzeug.security import check_password_hash
 
-# load_dotenv()
-# app = Flask(__name__)
-# app.secret_key = os.getenv('SECRET_KEY')
-
-# # Cookie setting for cross-site
-# #app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(days=14)
-# app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
-# app.config['SESSION_COOKIE_SECURE'] = False
-# app.config['SESSION_COOKIE_HTTPONLY'] = True
-# app.config['SESSION_COOKIE_PARTITIONED'] = True
-# #os.getenv('FLASK_ENV') == 'production'
-
-# #CORS(app, resources={r'/store/*': {'origins': '*'}}, supports_credentials=True)
-# CORS(app, supports_credentials=True, origins=['http://localhost:5173', 'http://127.0.0.1:5173'])
-#this
 load_dotenv()
 app = Flask(__name__)
-app.secret_key = os.getenv("SECRET_KEY")
-app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=14)
-app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SAMESITE"] = "None"
-app.config["SESSION_COOKIE_SECURE"] = True
-#os.getenv("FLASK_ENV") == "production"
+app.secret_key = os.getenv('SECRET_KEY')
 
-CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=True)
+# Cookie setting for cross-site
+app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(days=14)
+app.config['SESSION_COOKIE_SAMESITE'] = 'None'
+app.config['SESSION_COOKIE_SECURE'] = False
+app.config['SESSION_COOKIE_HTTPONLY'] = True
+app.config['SESSION_COOKIE_PARTITIONED'] = True
+
+CORS(app, supports_credentials=True, origins=['http://localhost:5173', 'http://127.0.0.1:5173'])
 
 def get_db_connection():
     database_url = os.getenv("DATABASE_URL")
