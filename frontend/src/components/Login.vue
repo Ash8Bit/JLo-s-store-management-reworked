@@ -35,7 +35,7 @@
     <main>
         <section class="login-wrapper">
             <div class="rounded login-container">
-                <img :src="placeholderSvg" alt="logo">
+                <img :src="placeholderSvg" alt="logo" style="display:none">
                 <h2>JLO'S STORE MANAGEMENT</h2>
                 <p>Staffs are required to sign in to manage store operations.</p>
                 <form @submit.prevent="handleLogin">
